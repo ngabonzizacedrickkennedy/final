@@ -121,6 +121,7 @@
   "Sidebar": {
     "menu": "Menu",
     "refundSystem": "Système de Remboursement",
+    "changeColor": "Changer la couleur de la barre latérale",
     "logOut": "Se déconnecter",
     "dashboard": "Tableau de bord",
     "myProfile": "Mon profil",

@@ -121,6 +121,7 @@
   "Sidebar": {
     "menu": "Menu",
     "refundSystem": "Refund System",
+    "changeColor": "Change sidebar color",
     "logOut": "Log out",
     "dashboard": "Dashboard",
     "myProfile": "My Profile",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "@/navigation";
 import {
   Home,
@@ -29,6 +29,7 @@ import {
   Landmark,
   Globe,
   LayoutDashboard,
+  Palette,
 } from "lucide-react";
 import { authService } from "@/lib/authService";
 import { useTranslations } from "next-intl";
@@ -115,6 +116,33 @@ const ROOT_HREFS = [
   "/dashboard/refund-office",
 ];
 
+const SIDEBAR_THEME_STORAGE_KEY = "sidebarTheme";
+
+interface SidebarTheme {
+  key: string;
+  label: string;
+  background: string;
+  light: boolean;
+}
+
+const SIDEBAR_THEMES: SidebarTheme[] = [
+  { key: "default", label: "Default", background: "linear-gradient(180deg, #111827 0%, #0C1220 100%)", light: false },
+  { key: "white", label: "White", background: "#FFFFFF", light: true },
+  { key: "slate", label: "Slate", background: "#1E293B", light: false },
+  { key: "navy", label: "Navy", background: "#0F1B3D", light: false },
+  { key: "purple", label: "Purple", background: "#2E1065", light: false },
+  { key: "forest", label: "Forest", background: "#052E1C", light: false },
+  { key: "maroon", label: "Maroon", background: "#3F0D12", light: false },
+  { key: "charcoal", label: "Charcoal", background: "#18181B", light: false },
+  { key: "teal", label: "Teal", background: "#042F2E", light: false },
+  { key: "royal", label: "Royal Blue", background: "#1E3A8A", light: false },
+  { key: "burgundy", label: "Burgundy", background: "#4A0E1F", light: false },
+  { key: "lightgray", label: "Light Gray", background: "#F1F5F9", light: true },
+  { key: "cream", label: "Cream", background: "#FDF6E3", light: true },
+  { key: "sky", label: "Sky Blue", background: "#E0F2FE", light: true },
+  { key: "mint", label: "Mint", background: "#D1FAE5", light: true },
+];
+
 interface SidebarProps {
   collapsed: boolean;
   setCollapsed: (val: boolean) => void;
@@ -131,6 +159,27 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     profileImageUrl: string | null;
   } | null>(null);
   const [sidebarImgError, setSidebarImgError] = useState(false);
+  const [themeKey, setThemeKey] = useState("default");
+  const [showPalette, setShowPalette] = useState(false);
+  const paletteRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(SIDEBAR_THEME_STORAGE_KEY);
+    if (saved && SIDEBAR_THEMES.some((theme) => theme.key === saved)) {
+      setThemeKey(saved);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showPalette) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (paletteRef.current && !paletteRef.current.contains(e.target as Node)) {
+        setShowPalette(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showPalette]);
 
   useEffect(() => {
     const load = () => {
@@ -158,6 +207,26 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     };
   }, []);
 
+  const currentTheme = useMemo(
+    () => SIDEBAR_THEMES.find((theme) => theme.key === themeKey) || SIDEBAR_THEMES[0],
+    [themeKey]
+  );
+  const isLight = currentTheme.light;
+  const textPrimary = isLight ? "#111827" : "#ffffff";
+  const textSecondary = isLight ? "rgba(17,24,39,0.55)" : "rgba(255,255,255,0.5)";
+  const textHover = isLight ? "rgba(17,24,39,0.85)" : "rgba(255,255,255,0.85)";
+  const textFaint = isLight ? "rgba(17,24,39,0.35)" : "rgba(255,255,255,0.35)";
+  const textFaintest = isLight ? "rgba(17,24,39,0.2)" : "rgba(255,255,255,0.2)";
+  const borderColor = isLight ? "rgba(17,24,39,0.08)" : "rgba(255,255,255,0.06)";
+  const hoverBg = isLight ? "rgba(17,24,39,0.05)" : "rgba(255,255,255,0.05)";
+  const activeBg = isLight ? "rgba(17,24,39,0.08)" : "rgba(255,255,255,0.09)";
+  const cardBg = isLight ? "rgba(17,24,39,0.04)" : "rgba(255,255,255,0.04)";
+  const iconBtnBg = isLight ? "rgba(17,24,39,0.06)" : "rgba(255,255,255,0.06)";
+  const iconBtnBgHover = isLight ? "rgba(17,24,39,0.12)" : "rgba(255,255,255,0.12)";
+  const iconBtnBorder = isLight ? "rgba(17,24,39,0.1)" : "rgba(255,255,255,0.08)";
+  const iconBtnColor = isLight ? "rgba(17,24,39,0.4)" : "rgba(255,255,255,0.3)";
+  const logoutColor = isLight ? "rgba(17,24,39,0.35)" : "rgba(255,255,255,0.25)";
+
   const accentColor = useMemo(() => {
     switch (session?.role) {
       case "PROVIDER":     return "#3B82F6";
@@ -183,6 +252,11 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
   const navItems = getNavItems(session?.role || "", t);
   const initial = session?.fullName?.charAt(0).toUpperCase() || "U";
   const handleLogout = () => { authService.logout(); router.push("/login"); };
+  const handleSelectTheme = (key: string) => {
+    setThemeKey(key);
+    localStorage.setItem(SIDEBAR_THEME_STORAGE_KEY, key);
+    setShowPalette(false);
+  };
 
   return (
     <>
@@ -197,8 +271,8 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
       <aside
         className="fixed md:relative z-40 flex flex-col h-screen overflow-hidden"
         style={{
-          background: "linear-gradient(180deg, #111827 0%, #0C1220 100%)",
-          borderRight: "1px solid rgba(255,255,255,0.06)",
+          background: currentTheme.background,
+          borderRight: `1px solid ${borderColor}`,
           width: collapsed ? 64 : 256,
           minWidth: collapsed ? 64 : 256,
           transform: isMobile && collapsed ? "translateX(-256px)" : "translateX(0)",
@@ -208,7 +282,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
         {/* ── Logo ── */}
         <div
           style={{
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
+            borderBottom: `1px solid ${borderColor}`,
             padding: "0.875rem 1rem",
             display: "flex",
             alignItems: "center",
@@ -227,8 +301,8 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
               pointerEvents: collapsed ? "none" : "auto",
             }}
           >
-            <div style={{ color: "#fff", fontWeight: 800, fontSize: "0.875rem", lineHeight: 1.2, letterSpacing: "-0.01em" }}>SSFRS</div>
-            <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 10, lineHeight: 1.2, marginTop: 2 }}>
+            <div style={{ color: textPrimary, fontWeight: 800, fontSize: "0.875rem", lineHeight: 1.2, letterSpacing: "-0.01em" }}>SSFRS</div>
+            <div style={{ color: textFaint, fontSize: 10, lineHeight: 1.2, marginTop: 2 }}>
               {t("refundSystem")}
             </div>
           </div>
@@ -243,23 +317,102 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
-              color: "rgba(255,255,255,0.3)",
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              color: iconBtnColor,
+              background: iconBtnBg,
+              border: `1px solid ${iconBtnBorder}`,
               cursor: "pointer",
               transition: "color 0.15s, background 0.15s",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "#ffffff";
-              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.12)";
+              (e.currentTarget as HTMLElement).style.color = textPrimary;
+              (e.currentTarget as HTMLElement).style.background = iconBtnBgHover;
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.3)";
-              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.06)";
+              (e.currentTarget as HTMLElement).style.color = iconBtnColor;
+              (e.currentTarget as HTMLElement).style.background = iconBtnBg;
             }}
           >
             {collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
           </button>
+        </div>
+
+        {/* ── Theme switcher ── */}
+        <div
+          ref={paletteRef}
+          style={{
+            position: "relative",
+            flexShrink: 0,
+            borderBottom: `1px solid ${borderColor}`,
+            padding: collapsed ? "0.5rem 0" : "0.5rem 0.75rem",
+            display: "flex",
+            justifyContent: collapsed ? "center" : "flex-start",
+          }}
+        >
+          <button
+            onClick={() => setShowPalette((p) => !p)}
+            title={t("changeColor")}
+            style={{
+              height: 26,
+              width: 26,
+              borderRadius: 7,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+              color: iconBtnColor,
+              background: iconBtnBg,
+              border: `1px solid ${iconBtnBorder}`,
+              cursor: "pointer",
+              transition: "color 0.15s, background 0.15s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.color = textPrimary;
+              (e.currentTarget as HTMLElement).style.background = iconBtnBgHover;
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.color = iconBtnColor;
+              (e.currentTarget as HTMLElement).style.background = iconBtnBg;
+            }}
+          >
+            <Palette className="h-3.5 w-3.5" />
+          </button>
+
+          {showPalette && (
+            <div
+              style={{
+                position: "absolute",
+                top: "calc(100% + 6px)",
+                left: collapsed ? "50%" : "0.75rem",
+                transform: collapsed ? "translateX(-50%)" : "none",
+                zIndex: 50,
+                background: "#1F2937",
+                border: "1px solid rgba(255,255,255,0.12)",
+                borderRadius: 10,
+                padding: 8,
+                display: "grid",
+                gridTemplateColumns: "repeat(5, 1fr)",
+                gap: 6,
+                boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
+              }}
+            >
+              {SIDEBAR_THEMES.map((theme) => (
+                <button
+                  key={theme.key}
+                  title={theme.label}
+                  onClick={() => handleSelectTheme(theme.key)}
+                  style={{
+                    width: 22,
+                    height: 22,
+                    borderRadius: "50%",
+                    background: theme.background,
+                    border: themeKey === theme.key ? "2px solid #60A5FA" : "1px solid rgba(255,255,255,0.25)",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         {/* ── Nav ── */}
@@ -273,7 +426,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                 fontWeight: 700,
                 textTransform: "uppercase",
                 letterSpacing: "0.14em",
-                color: "rgba(255,255,255,0.2)",
+                color: textFaintest,
               }}
             >
               {t("menu")}
@@ -299,19 +452,19 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                       textDecoration: "none",
                       position: "relative",
                       transition: "background-color 0.12s, color 0.12s",
-                      backgroundColor: isActive ? "rgba(255,255,255,0.09)" : "transparent",
-                      color: isActive ? "#ffffff" : "rgba(255,255,255,0.5)",
+                      backgroundColor: isActive ? activeBg : "transparent",
+                      color: isActive ? textPrimary : textSecondary,
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) {
-                        e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.05)";
-                        e.currentTarget.style.color = "rgba(255,255,255,0.85)";
+                        e.currentTarget.style.backgroundColor = hoverBg;
+                        e.currentTarget.style.color = textHover;
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!isActive) {
                         e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = "rgba(255,255,255,0.5)";
+                        e.currentTarget.style.color = textSecondary;
                       }
                     }}
                   >
@@ -364,7 +517,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
           style={{
             flexShrink: 0,
             padding: "0.75rem",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
+            borderTop: `1px solid ${borderColor}`,
           }}
         >
           {collapsed ? (
@@ -407,11 +560,11 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                   background: "none",
                   border: "none",
                   cursor: "pointer",
-                  color: "rgba(255,255,255,0.25)",
+                  color: logoutColor,
                   transition: "color 0.15s",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#ef4444")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.25)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = logoutColor)}
                 title={t("logOut")}
               >
                 <LogOut className="h-3.5 w-3.5" />
@@ -425,7 +578,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                 gap: "0.625rem",
                 padding: "0.5rem 0.625rem",
                 borderRadius: 12,
-                backgroundColor: "rgba(255,255,255,0.04)",
+                backgroundColor: cardBg,
               }}
             >
               <div
@@ -455,7 +608,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                 )}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "#ffffff", lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <p style={{ fontSize: "0.75rem", fontWeight: 600, color: textPrimary, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {session?.fullName || "User"}
                 </p>
                 <p style={{ fontSize: 10, fontWeight: 500, color: accentColor, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -475,11 +628,11 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
                   background: "none",
                   border: "none",
                   cursor: "pointer",
-                  color: "rgba(255,255,255,0.25)",
+                  color: logoutColor,
                   transition: "color 0.15s",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#ef4444")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.25)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = logoutColor)}
                 title={t("logOut")}
               >
                 <LogOut className="h-3.5 w-3.5" />
