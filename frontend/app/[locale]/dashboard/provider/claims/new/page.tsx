@@ -132,7 +132,7 @@ export default function FileClaimPage() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6"
+        className="rounded-2xl border p-6"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="space-y-1.5">
@@ -146,7 +146,9 @@ export default function FileClaimPage() {
                 borderColor: errors.description ? "#ef4444" : "var(--color-border)",
                 backgroundColor: "var(--color-background)",
                 color: "var(--color-foreground)",
-              }} />
+              }}
+              onFocus={(e) => { if (!errors.description) { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; } }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = errors.description ? "#ef4444" : "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
             {errors.description && (
               <p className="text-xs" style={{ color: "#ef4444" }}>{errors.description.message}</p>
             )}
@@ -188,7 +190,7 @@ export default function FileClaimPage() {
               Additional Evidence
             </p>
 
-            <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+            <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
               <button
                 type="button"
                 onClick={() => setMsgSectionOpen(v => !v)}
@@ -196,13 +198,13 @@ export default function FileClaimPage() {
                 style={{ backgroundColor: "var(--color-neutral-50)" }}
               >
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4" style={{ color: "var(--color-primary-600)" }} />
+                  <MessageSquare className="h-4 w-4" style={{ color: "#5B4FE5" }} />
                   <span className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
                     Add Message Evidence
                   </span>
                   {fetchedMessages && fetchedMessages.length > 0 && (
                     <span className="text-xs px-2 py-0.5 rounded-full font-medium text-white"
-                      style={{ backgroundColor: "var(--color-primary)" }}>
+                      style={{ backgroundColor: "#5B4FE5" }}>
                       {fetchedMessages.length} messages
                     </span>
                   )}
@@ -242,7 +244,7 @@ export default function FileClaimPage() {
                       </div>
                       <button type="button" onClick={fetchMessages} disabled={msgLoading}
                         className="rounded-lg px-4 py-2 text-sm font-medium transition"
-                        style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                        style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
                         {msgLoading ? (
                           <span className="flex items-center gap-2">
                             <span className="h-3.5 w-3.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -261,7 +263,7 @@ export default function FileClaimPage() {
                             <>
                               <button type="button" onClick={() => setMsgExpanded(v => !v)}
                                 className="text-xs font-medium"
-                                style={{ color: "var(--color-primary-600)" }}>
+                                style={{ color: "#5B4FE5" }}>
                                 {msgExpanded ? "Hide" : "Preview"} {fetchedMessages.length} message{fetchedMessages.length > 1 ? "s" : ""}
                               </button>
                               <AnimatePresence>
@@ -289,7 +291,7 @@ export default function FileClaimPage() {
                                   </motion.div>
                                 )}
                               </AnimatePresence>
-                              <p className="text-xs" style={{ color: "var(--color-primary-700)" }}>
+                              <p className="text-xs" style={{ color: "#5B4FE5" }}>
                                 These messages will be included as evidence in the claim.
                               </p>
                             </>
@@ -303,7 +305,7 @@ export default function FileClaimPage() {
             </div>
 
             {isConstruction && (
-              <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
+              <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "var(--color-border)" }}>
                 <button
                   type="button"
                   onClick={() => setGhostSectionOpen(v => !v)}

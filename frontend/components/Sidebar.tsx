@@ -129,18 +129,8 @@ const SIDEBAR_THEMES: SidebarTheme[] = [
   { key: "default", label: "Default", background: "linear-gradient(180deg, #111827 0%, #0C1220 100%)", light: false },
   { key: "white", label: "White", background: "#FFFFFF", light: true },
   { key: "slate", label: "Slate", background: "#1E293B", light: false },
-  { key: "navy", label: "Navy", background: "#0F1B3D", light: false },
-  { key: "purple", label: "Purple", background: "#2E1065", light: false },
-  { key: "forest", label: "Forest", background: "#052E1C", light: false },
-  { key: "maroon", label: "Maroon", background: "#3F0D12", light: false },
   { key: "charcoal", label: "Charcoal", background: "#18181B", light: false },
-  { key: "teal", label: "Teal", background: "#042F2E", light: false },
-  { key: "royal", label: "Royal Blue", background: "#1E3A8A", light: false },
-  { key: "burgundy", label: "Burgundy", background: "#4A0E1F", light: false },
   { key: "lightgray", label: "Light Gray", background: "#F1F5F9", light: true },
-  { key: "cream", label: "Cream", background: "#FDF6E3", light: true },
-  { key: "sky", label: "Sky Blue", background: "#E0F2FE", light: true },
-  { key: "mint", label: "Mint", background: "#D1FAE5", light: true },
 ];
 
 interface SidebarProps {
@@ -227,16 +217,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
   const iconBtnColor = isLight ? "rgba(17,24,39,0.4)" : "rgba(255,255,255,0.3)";
   const logoutColor = isLight ? "rgba(17,24,39,0.35)" : "rgba(255,255,255,0.25)";
 
-  const accentColor = useMemo(() => {
-    switch (session?.role) {
-      case "PROVIDER":     return "#3B82F6";
-      case "WORKER":       return "#8B5CF6";
-      case "ADMIN":        return "#F59E0B";
-      case "EVALUATOR":    return "#14B8A6";
-      case "REFUND_OFFICE":return "#10B981";
-      default:             return "#6B7280";
-    }
-  }, [session?.role]);
+  const accentColor = "#5B4FE5";
 
   const roleLabel = useMemo(() => {
     switch (session?.role) {

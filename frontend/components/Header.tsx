@@ -13,17 +13,6 @@ interface HeaderProps {
   onMenuClick: () => void;
 }
 
-function getRoleAccent(role: string): string {
-  switch (role) {
-    case "PROVIDER":      return "#3B82F6";
-    case "WORKER":        return "#8B5CF6";
-    case "ADMIN":         return "#F59E0B";
-    case "EVALUATOR":     return "#14B8A6";
-    case "REFUND_OFFICE": return "#10B981";
-    default:              return "#6B7280";
-  }
-}
-
 function getRoleLabel(role: string, t: (key: string) => string): string {
   switch (role) {
     case "PROVIDER":      return t("roleProvider");
@@ -162,7 +151,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
   };
 
   const initial = session?.fullName?.charAt(0).toUpperCase() || "U";
-  const accent = session?.role ? getRoleAccent(session.role) : "#6B7280";
+  const accent = "#5B4FE5";
   const roleLabel = session?.role ? getRoleLabel(session.role, t) : "";
 
   return (

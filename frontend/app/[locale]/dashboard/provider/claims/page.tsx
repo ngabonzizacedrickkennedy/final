@@ -50,7 +50,7 @@ export default function ProviderClaimsPage() {
             style={{ borderColor: "var(--color-primary)" }} />
         </div>
       ) : claims.length === 0 ? (
-        <div className="rounded-xl border p-12 text-center"
+        <div className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <FileText className="mx-auto mb-3 h-10 w-10" style={{ color: "var(--color-neutral-300)" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>No claims filed</p>
@@ -64,7 +64,7 @@ export default function ProviderClaimsPage() {
             <motion.div key={c.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}>
               <Link href={`/dashboard/provider/claims/${c.id}`}
-                className="flex items-center gap-4 rounded-xl border p-4 transition hover:shadow-sm"
+                className="flex items-center gap-4 rounded-2xl border p-4 transition hover:shadow-sm"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">

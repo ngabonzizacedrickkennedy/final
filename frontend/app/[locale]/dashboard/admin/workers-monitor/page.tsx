@@ -65,7 +65,7 @@ export default function WorkersMonitorPage() {
     return (
       <div className="flex items-center justify-center py-20">
         <span className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-          style={{ borderColor: "var(--color-primary)" }} />
+          style={{ borderColor: "#5B4FE5" }} />
       </div>
     );
   }
@@ -87,31 +87,30 @@ export default function WorkersMonitorPage() {
         </button>
       </div>
 
-      {/* Summary cards */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <AlertTriangle className="h-4 w-4" style={{ color: "#f59e0b" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total Flagged</p>
+      {/* Summary */}
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+        <div className="flex flex-wrap gap-8">
+          <div>
+            <div className="flex items-center gap-1.5 mb-1">
+              <AlertTriangle className="h-4 w-4" style={{ color: "#f59e0b" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total Flagged</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{workers.length}</p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{workers.length}</p>
-        </div>
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <ShieldAlert className="h-4 w-4" style={{ color: "#ef4444" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Banned</p>
+          <div className="pl-8" style={{ borderLeft: "1px solid var(--color-border)" }}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <ShieldAlert className="h-4 w-4" style={{ color: "#ef4444" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Banned</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "#ef4444" }}>{bannedCount}</p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "#ef4444" }}>{bannedCount}</p>
-        </div>
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <CheckCircle className="h-4 w-4" style={{ color: "#22c55e" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Still Active</p>
+          <div className="pl-8" style={{ borderLeft: "1px solid var(--color-border)" }}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <CheckCircle className="h-4 w-4" style={{ color: "#22c55e" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Still Active</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "#22c55e" }}>{activeCount}</p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "#22c55e" }}>{activeCount}</p>
         </div>
       </div>
 
@@ -136,7 +135,7 @@ export default function WorkersMonitorPage() {
               <motion.div key={worker.workerId}
                 initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{
                   backgroundColor: "var(--color-card)",
                   borderColor: worker.banned ? "#ef444440" : "var(--color-border)",
@@ -151,7 +150,7 @@ export default function WorkersMonitorPage() {
                   >
                     {/* Avatar */}
                     <div className="h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold text-white"
-                      style={{ backgroundColor: worker.banned ? "#ef4444" : "var(--color-primary)" }}>
+                      style={{ backgroundColor: worker.banned ? "#ef4444" : "#5B4FE5" }}>
                       {worker.workerName.charAt(0).toUpperCase()}
                     </div>
 

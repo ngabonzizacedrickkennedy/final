@@ -127,7 +127,7 @@ export default function ProviderAlumniPage() {
           onClick={() => load(false)}
           disabled={refreshing}
           className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition hover:opacity-80 disabled:opacity-50"
-          style={{ borderColor: "var(--color-border)", color: "var(--color-muted-foreground)", backgroundColor: "var(--color-card)" }}>
+          style={{ borderColor: "#5B4FE540", color: "#5B4FE5", backgroundColor: "var(--color-card)" }}>
           <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
           Refresh
         </button>
@@ -139,7 +139,7 @@ export default function ProviderAlumniPage() {
         </div>
 
       ) : sections.length === 0 ? (
-        <div className="rounded-xl border p-12 text-center"
+        <div className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <div className="mx-auto mb-3 h-10 w-10 flex items-center justify-center"
             style={{ color: "var(--color-neutral-300)" }}>
@@ -188,7 +188,7 @@ function ProjectSection({ project: p, candidates }: { project: ProjectResponse; 
             </span>
             {p.categoryDisplayName && (
               <span className="rounded-full px-2.5 py-0.5 text-xs font-medium flex-shrink-0"
-                style={{ backgroundColor: "var(--color-primary-50, #f0f4ff)", color: "var(--color-primary)" }}>
+                style={{ backgroundColor: "#EEF2FF", color: "#5B4FE5" }}>
                 {p.categoryDisplayName}
               </span>
             )}
@@ -204,7 +204,7 @@ function ProjectSection({ project: p, candidates }: { project: ProjectResponse; 
       {/* ASSIGNED / COMPLETED / FAILED — show only the assigned worker */}
       {isTerminal ? (
         assigned ? (
-          <div className="rounded-xl border p-4 flex items-center gap-4"
+          <div className="rounded-2xl border p-4 flex items-center gap-4"
             style={{ backgroundColor: "var(--color-card)", borderColor: style.text + "40" }}>
             <Avatar worker={assigned} size="lg" />
             <div className="flex-1 min-w-0">
@@ -286,7 +286,7 @@ function CandidateCard({ worker: w, isBest }: { worker: WorkerCard; isBest: bool
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border p-4 space-y-3 relative overflow-hidden"
+      className="rounded-2xl border p-4 space-y-3 relative overflow-hidden"
       style={{
         backgroundColor: "var(--color-card)",
         borderColor: isBest ? "#22c55e" : "var(--color-border)",
@@ -335,7 +335,7 @@ function CandidateCard({ worker: w, isBest }: { worker: WorkerCard; isBest: bool
 
 function Avatar({ worker: w, size }: { worker: WorkerCard; size: "sm" | "lg" }) {
   const dim = size === "lg" ? "h-14 w-14 text-base" : "h-10 w-10 text-sm";
-  const colors = ["#7c3aed", "#0ea5e9", "#22c55e", "#f59e0b", "#ef4444", "#ec4899"];
+  const colors = ["#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA"];
   let h = 0;
   for (let i = 0; i < w.workerId.length; i++) h = (h * 31 + w.workerId.charCodeAt(i)) % colors.length;
   const initials = w.workerName.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();

@@ -29,7 +29,7 @@ interface ImageEntry {
 }
 
 const inputBase =
-  "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-1 transition";
+  "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#5B4FE5]/20 focus:border-[#5B4FE5] transition";
 
 export default function NewProjectPage() {
   const router = useRouter();
@@ -134,7 +134,7 @@ export default function NewProjectPage() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6"
+        className="rounded-2xl border p-6"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -212,15 +212,15 @@ export default function NewProjectPage() {
                 className="overflow-hidden"
               >
                 <div
-                  className="rounded-xl border p-4 space-y-3"
+                  className="rounded-2xl border p-4 space-y-3"
                   style={{
-                    borderColor: locationError ? "#ef4444" : "var(--color-primary-200)",
-                    backgroundColor: "color-mix(in srgb, var(--color-primary-50) 60%, transparent)",
+                    borderColor: locationError ? "#ef4444" : "#5B4FE540",
+                    backgroundColor: "#EEF2FF",
                   }}
                 >
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4" style={{ color: "var(--color-primary-600)" }} />
-                    <p className="text-sm font-medium" style={{ color: "var(--color-primary-800)" }}>
+                    <MapPin className="h-4 w-4" style={{ color: "#5B4FE5" }} />
+                    <p className="text-sm font-medium" style={{ color: "#5B4FE5" }}>
                       Construction Site Location
                     </p>
                   </div>
@@ -313,7 +313,7 @@ export default function NewProjectPage() {
                   className="overflow-hidden"
                 >
                   <div
-                    className="flex gap-3 rounded-xl border p-3"
+                    className="flex gap-3 rounded-2xl border p-3"
                     style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-neutral-50)" }}
                   >
                     <div className="relative flex-shrink-0 h-20 w-20 rounded-lg overflow-hidden"
@@ -381,7 +381,7 @@ export default function NewProjectPage() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed py-6 transition"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed py-6 transition"
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <ImagePlus className="h-5 w-5" style={{ color: "var(--color-neutral-300)" }} />
@@ -396,7 +396,7 @@ export default function NewProjectPage() {
             type="submit"
             disabled={loading}
             className="w-full rounded-lg px-4 py-2.5 text-sm font-medium text-white transition"
-            style={{ backgroundColor: "var(--color-primary)" }}
+            style={{ backgroundColor: "#5B4FE5" }}
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">

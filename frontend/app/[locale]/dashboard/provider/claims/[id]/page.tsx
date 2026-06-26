@@ -123,7 +123,7 @@ export default function ClaimDetailPage() {
                 <button
                   onClick={openEdit}
                   className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
-                  style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                  style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
                   <Pencil className="h-3.5 w-3.5" /> Edit
                 </button>
                 <button
@@ -184,8 +184,8 @@ export default function ClaimDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="rounded-xl border p-5 space-y-4"
-            style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-primary)", borderWidth: "2px" }}
+            className="rounded-2xl border p-5 space-y-4"
+            style={{ backgroundColor: "var(--color-card)", borderColor: "#5B4FE5", borderWidth: "2px" }}
           >
             <div className="flex items-center justify-between">
               <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>Edit Claim</h5>
@@ -206,6 +206,8 @@ export default function ClaimDetailPage() {
                   backgroundColor: "var(--color-background)",
                   color: "var(--color-foreground)",
                 }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
               />
             </div>
 
@@ -271,7 +273,7 @@ export default function ClaimDetailPage() {
                 onClick={handleSave}
                 disabled={saving || !editDesc.trim()}
                 className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50"
-                style={{ backgroundColor: "var(--color-primary)" }}>
+                style={{ backgroundColor: "#5B4FE5" }}>
                 {saving ? <><Loader2 className="h-4 w-4 animate-spin" /> Saving…</> : "Save Changes"}
               </button>
               <button
@@ -373,7 +375,7 @@ export default function ClaimDetailPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border p-5 space-y-3"
+      className="rounded-2xl border p-5 space-y-3"
       style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
       <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>{title}</h5>
       {children}

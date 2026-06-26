@@ -111,7 +111,7 @@ export default function ProfileImageUpload({
         onClick={() => !uploading && inputRef.current?.click()}
         disabled={uploading}
         className="text-xs font-medium"
-        style={{ color: "var(--color-primary)" }}
+        style={{ color: "#5B4FE5" }}
       >
         {uploading ? "Uploading…" : "Change photo"}
       </button>

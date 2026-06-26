@@ -118,7 +118,7 @@ export default function WorkerAccountPage() {
     return (
       <div className="flex items-center justify-center py-20">
         <span className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-          style={{ borderColor: "var(--color-primary)" }} />
+          style={{ borderColor: "#5B4FE5" }} />
       </div>
     );
   }
@@ -134,11 +134,10 @@ export default function WorkerAccountPage() {
 
       {/* Balance card */}
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="rounded-lg border p-4"
-            style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)" }}>
+        <div className="flex gap-8">
+          <div className="flex-1">
             <div className="flex items-center gap-1.5 mb-1">
               <DollarSign className="h-4 w-4" style={{ color: "#22c55e" }} />
               <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Available Balance</p>
@@ -150,8 +149,7 @@ export default function WorkerAccountPage() {
               Earned from completed projects
             </p>
           </div>
-          <div className="rounded-lg border p-4"
-            style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)" }}>
+          <div className="flex-1 pl-8" style={{ borderLeft: "1px solid var(--color-border)" }}>
             <div className="flex items-center gap-1.5 mb-1">
               <Lock className="h-4 w-4" style={{ color: "#f59e0b" }} />
               <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Pending Earnings</p>
@@ -177,17 +175,17 @@ export default function WorkerAccountPage() {
 
       {/* Bank accounts card */}
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
-        className="rounded-xl border overflow-hidden"
+        className="rounded-2xl border overflow-hidden"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
         <div className="flex items-center justify-between px-5 py-4"
           style={{ borderBottom: bankAccounts.length > 0 || formOpen ? "1px solid var(--color-border)" : undefined }}>
           <div className="flex items-center gap-2">
-            <Landmark className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
+            <Landmark className="h-4 w-4" style={{ color: "#5B4FE5" }} />
             <span className="text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>Bank Accounts</span>
             {bankAccounts.length > 0 && (
               <span className="text-xs px-1.5 py-0.5 rounded-full font-medium"
-                style={{ backgroundColor: "var(--color-primary-100)", color: "var(--color-primary-700)" }}>
+                style={{ backgroundColor: "#EEF2FF", color: "#5B4FE5" }}>
                 {bankAccounts.length}
               </span>
             )}
@@ -195,7 +193,7 @@ export default function WorkerAccountPage() {
           {!formOpen && (
             <button onClick={openAddForm}
               className="flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg transition hover:opacity-80"
-              style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+              style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
               <Plus className="h-3.5 w-3.5" /> Add
             </button>
           )}
@@ -302,27 +300,33 @@ export default function WorkerAccountPage() {
                     value={form.bankName}
                     onChange={e => setForm(f => ({ ...f, bankName: e.target.value }))}
                     className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none"
-                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}
+                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", transition: "border-color 0.15s, box-shadow 0.15s" }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
                   <input
                     placeholder="Account number"
                     value={form.accountNumber}
                     onChange={e => setForm(f => ({ ...f, accountNumber: e.target.value }))}
                     className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none"
-                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}
+                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", transition: "border-color 0.15s, box-shadow 0.15s" }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
                   <input
                     placeholder="Account holder name"
                     value={form.accountHolderName}
                     onChange={e => setForm(f => ({ ...f, accountHolderName: e.target.value }))}
                     className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none"
-                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}
+                    style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", transition: "border-color 0.15s, box-shadow 0.15s" }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
                 </div>
                 <div className="flex gap-2">
                   <button onClick={handleSaveBank} disabled={formLoading}
                     className="flex-1 rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50"
-                    style={{ backgroundColor: "var(--color-primary)" }}>
+                    style={{ backgroundColor: "#5B4FE5" }}>
                     {formLoading ? "Saving…" : editingId ? "Save Changes" : "Add Account"}
                   </button>
                   <button onClick={cancelForm}

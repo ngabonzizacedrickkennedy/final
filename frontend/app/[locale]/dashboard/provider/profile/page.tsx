@@ -150,7 +150,7 @@ export default function ProviderProfilePage() {
   }
 
   const inputClass =
-    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition";
+    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5]/20 focus:border-[#5B4FE5] transition";
   const inputStyle = {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-background)",
@@ -186,7 +186,7 @@ export default function ProviderProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -197,7 +197,7 @@ export default function ProviderProfilePage() {
             <button
               onClick={() => setEditingAccount(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               Edit
             </button>
@@ -274,7 +274,7 @@ export default function ProviderProfilePage() {
                   onClick={saveAccount}
                   disabled={savingAccount}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingAccount ? "Saving…" : "Save Changes"}
                 </button>
@@ -300,7 +300,7 @@ export default function ProviderProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>
@@ -351,7 +351,7 @@ export default function ProviderProfilePage() {
               onClick={changePassword}
               disabled={savingPw || !pwForm.currentPassword || !pwForm.newPassword}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-              style={{ backgroundColor: "var(--color-primary)" }}
+              style={{ backgroundColor: "#5B4FE5" }}
             >
               {savingPw ? "Updating…" : "Update Password"}
             </button>
@@ -364,7 +364,7 @@ export default function ProviderProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -380,7 +380,7 @@ export default function ProviderProfilePage() {
             <button
               onClick={() => setEditingProfile(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               {profile.organizationName ? "Edit" : "Set Up"}
             </button>
@@ -508,7 +508,7 @@ export default function ProviderProfilePage() {
                   onClick={saveProfile}
                   disabled={savingProfile || !profile.organizationName.trim()}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingProfile ? "Saving…" : "Save Profile"}
                 </button>

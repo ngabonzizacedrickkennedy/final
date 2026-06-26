@@ -107,12 +107,13 @@ export default function RefundOfficeProfilePage() {
   }
 
   const inputClass =
-    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition";
+    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-[#5B4FE5] transition";
   const inputStyle = {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-background)",
     color: "var(--color-foreground)",
-  };
+    "--tw-ring-color": "rgba(91,79,229,0.12)",
+  } as React.CSSProperties;
   const readStyle = {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-neutral-50)",
@@ -143,7 +144,7 @@ export default function RefundOfficeProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -154,7 +155,7 @@ export default function RefundOfficeProfilePage() {
             <button
               onClick={() => setEditingAccount(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               Edit
             </button>
@@ -231,7 +232,7 @@ export default function RefundOfficeProfilePage() {
                   onClick={saveAccount}
                   disabled={savingAccount}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingAccount ? "Saving…" : "Save Changes"}
                 </button>
@@ -257,7 +258,7 @@ export default function RefundOfficeProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>
@@ -308,7 +309,7 @@ export default function RefundOfficeProfilePage() {
               onClick={changePassword}
               disabled={savingPw || !pwForm.currentPassword || !pwForm.newPassword}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-              style={{ backgroundColor: "var(--color-primary)" }}
+              style={{ backgroundColor: "#5B4FE5" }}
             >
               {savingPw ? "Updating…" : "Update Password"}
             </button>
@@ -321,7 +322,7 @@ export default function RefundOfficeProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -337,7 +338,7 @@ export default function RefundOfficeProfilePage() {
             <button
               onClick={() => setEditingProfile(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               {profile.staffName || profile.department ? "Edit" : "Set Up"}
             </button>
@@ -397,7 +398,7 @@ export default function RefundOfficeProfilePage() {
                   onClick={saveProfile}
                   disabled={savingProfile}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingProfile ? "Saving…" : "Save Profile"}
                 </button>

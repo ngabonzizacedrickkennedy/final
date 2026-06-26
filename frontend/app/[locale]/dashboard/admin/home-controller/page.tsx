@@ -57,7 +57,7 @@ function Input({ value, onChange, placeholder, type = "text" }: { value: string;
         backgroundColor: "var(--color-background)", color: "var(--color-foreground)",
         outline: "none", transition: "border-color 0.15s, box-shadow 0.15s",
       }}
-      onFocus={(e) => { e.currentTarget.style.borderColor = "#2563EB"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(37,99,235,0.10)"; }}
+      onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
       onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
     />
   );
@@ -77,7 +77,7 @@ function Textarea({ value, onChange, placeholder, rows = 3 }: { value: string; o
         outline: "none", resize: "vertical", lineHeight: 1.6,
         transition: "border-color 0.15s, box-shadow 0.15s",
       }}
-      onFocus={(e) => { e.currentTarget.style.borderColor = "#2563EB"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(37,99,235,0.10)"; }}
+      onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
       onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
     />
   );
@@ -91,7 +91,7 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
         onClick={() => onChange(!checked)}
         style={{
           width: 44, height: 24, borderRadius: 999, border: "none", cursor: "pointer",
-          backgroundColor: checked ? "#2563EB" : "var(--color-border)",
+          backgroundColor: checked ? "#5B4FE5" : "var(--color-border)",
           position: "relative", transition: "background 0.2s",
           flexShrink: 0,
         }}
@@ -119,8 +119,8 @@ function UserCard({
   const [imgErr, setImgErr] = useState(false);
   const initial = user.fullName?.charAt(0).toUpperCase() || "U";
   const isProvider = user.role === "PROVIDER";
-  const accent = isProvider ? "#2563EB" : "#7C3AED";
-  const bg = isProvider ? "#EFF6FF" : "#F5F3FF";
+  const accent = "#5B4FE5";
+  const bg = "#EEF2FF";
 
   return (
     <motion.div
@@ -351,7 +351,7 @@ export default function HomeControllerPage() {
               display: "inline-flex", alignItems: "center", gap: "0.375rem",
               padding: "0.55rem 1.25rem", borderRadius: 9, fontSize: "0.8125rem", fontWeight: 700,
               border: "none", color: "#fff", cursor: saving ? "not-allowed" : "pointer",
-              background: saved ? "linear-gradient(135deg,#22c55e,#16a34a)" : "linear-gradient(135deg,#1E293B,#334155)",
+              background: saved ? "linear-gradient(135deg,#22c55e,#16a34a)" : "#5B4FE5",
               transition: "background 0.3s, opacity 0.15s",
             }}
           >
@@ -372,9 +372,9 @@ export default function HomeControllerPage() {
             style={{
               display: "inline-flex", alignItems: "center", gap: "0.375rem",
               padding: "0.5rem 1rem", borderRadius: 9, fontSize: "0.8125rem", fontWeight: 600,
-              border: tab === t.id ? "1.5px solid #2563EB" : "1.5px solid var(--color-border)",
-              backgroundColor: tab === t.id ? "#EFF6FF" : "var(--color-card)",
-              color: tab === t.id ? "#2563EB" : "var(--color-muted-foreground)",
+              border: tab === t.id ? "1.5px solid #5B4FE5" : "1.5px solid var(--color-border)",
+              backgroundColor: tab === t.id ? "#EEF2FF" : "var(--color-card)",
+              color: tab === t.id ? "#5B4FE5" : "var(--color-muted-foreground)",
               cursor: "pointer", transition: "all 0.15s",
             }}
           >
@@ -400,7 +400,7 @@ export default function HomeControllerPage() {
           <div style={CARD}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.25rem" }}>
               <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.13em", color: "var(--color-muted-foreground)" }}>
-                Video Background — S3 Bucket: <span style={{ color: "#2563EB" }}>service-refund (eu-north-1)</span>
+                Video Background — S3 Bucket: <span style={{ color: "#5B4FE5" }}>service-refund (eu-north-1)</span>
               </p>
             </div>
 
@@ -494,7 +494,7 @@ export default function HomeControllerPage() {
                     display: "inline-flex", alignItems: "center", gap: "0.5rem",
                     padding: "0.6rem 1.25rem", borderRadius: 9, fontSize: "0.8125rem", fontWeight: 700,
                     border: "none", color: "#fff",
-                    background: videoUploading ? "var(--color-neutral-300)" : "linear-gradient(135deg, #2563EB, #1d4ed8)",
+                    background: videoUploading ? "var(--color-neutral-300)" : "#5B4FE5",
                     cursor: videoUploading ? "not-allowed" : "pointer",
                   }}
                 >

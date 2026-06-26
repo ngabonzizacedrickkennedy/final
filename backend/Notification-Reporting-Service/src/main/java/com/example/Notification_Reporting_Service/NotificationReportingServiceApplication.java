@@ -9,5 +9,4 @@ public class NotificationReportingServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(NotificationReportingServiceApplication.class, args);
 	}
-
 }

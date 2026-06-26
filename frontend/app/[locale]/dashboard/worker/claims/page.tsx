@@ -108,7 +108,7 @@ export default function WorkerClaimsPage() {
             style={{ borderColor: "var(--color-primary)" }} />
         </div>
       ) : claims.length === 0 ? (
-        <div className="rounded-xl border p-12 text-center"
+        <div className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <AlertCircle className="mx-auto mb-3 h-10 w-10" style={{ color: "var(--color-neutral-300)" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>No claims against you</p>
@@ -123,7 +123,7 @@ export default function WorkerClaimsPage() {
             return (
               <motion.div key={c.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-xl border p-5 space-y-4"
+                className="rounded-2xl border p-5 space-y-4"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
                 {/* Header */}
@@ -330,14 +330,17 @@ export default function WorkerClaimsPage() {
                             borderColor: "var(--color-border)",
                             backgroundColor: "var(--color-background)",
                             color: "var(--color-foreground)",
+                            transition: "border-color 0.15s, box-shadow 0.15s",
                           }}
+                          onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                          onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                         />
                         <div className="flex gap-2">
                           <button
                             onClick={() => submitResponse(c.id)}
                             disabled={submittingResponse}
                             className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition"
-                            style={{ backgroundColor: "var(--color-primary)" }}>
+                            style={{ backgroundColor: "#5B4FE5" }}>
                             <MessageSquare className="h-4 w-4" />
                             {submittingResponse ? "Submitting…" : "Submit Response"}
                           </button>

@@ -171,7 +171,7 @@ export default function WorkerProfilePage() {
     }
   }
 
-  const inputClass = "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition";
+  const inputClass = "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5]/20 focus:border-[#5B4FE5] transition";
   const inputStyle = {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-background)",
@@ -207,13 +207,13 @@ export default function WorkerProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
           <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>Account Information</h5>
           {!editingAccount && (
-            <button onClick={() => setEditingAccount(true)} className="text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+            <button onClick={() => setEditingAccount(true)} className="text-sm font-medium" style={{ color: "#5B4FE5" }}>
               Edit
             </button>
           )}
@@ -254,7 +254,7 @@ export default function WorkerProfilePage() {
               <div className="flex gap-3 pt-1">
                 <button onClick={saveAccount} disabled={savingAccount}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}>
+                  style={{ backgroundColor: "#5B4FE5" }}>
                   {savingAccount ? "Saving…" : "Save Changes"}
                 </button>
                 <button onClick={() => { setEditingAccount(false); setAccountForm({ fullName: user?.fullName || "", phone: user?.phone || "" }); }}
@@ -274,7 +274,7 @@ export default function WorkerProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>Change Password</h5>
@@ -293,7 +293,7 @@ export default function WorkerProfilePage() {
           <div>
             <button onClick={changePassword} disabled={savingPw || !pwForm.currentPassword || !pwForm.newPassword}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-              style={{ backgroundColor: "var(--color-primary)" }}>
+              style={{ backgroundColor: "#5B4FE5" }}>
               {savingPw ? "Updating…" : "Update Password"}
             </button>
           </div>
@@ -305,7 +305,7 @@ export default function WorkerProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -316,7 +316,7 @@ export default function WorkerProfilePage() {
             </p>
           </div>
           {!editingProfile && (
-            <button onClick={() => setEditingProfile(true)} className="text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+            <button onClick={() => setEditingProfile(true)} className="text-sm font-medium" style={{ color: "#5B4FE5" }}>
               {profile.professionalTitle ? "Edit" : "Set Up"}
             </button>
           )}
@@ -426,7 +426,7 @@ export default function WorkerProfilePage() {
               <div className="flex gap-3 pt-1">
                 <button onClick={saveProfile} disabled={savingProfile || !profile.professionalTitle.trim()}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}>
+                  style={{ backgroundColor: "#5B4FE5" }}>
                   {savingProfile ? "Saving…" : "Save Profile"}
                 </button>
                 <button onClick={() => setEditingProfile(false)}

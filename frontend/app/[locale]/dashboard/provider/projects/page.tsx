@@ -66,7 +66,7 @@ export default function ProviderProjectsPage() {
         <Link
           href="/dashboard/provider/projects/new"
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition"
-          style={{ backgroundColor: "var(--color-primary)" }}
+          style={{ backgroundColor: "#5B4FE5" }}
         >
           <Plus className="h-4 w-4" />
           Post Project
@@ -82,7 +82,7 @@ export default function ProviderProjectsPage() {
         </div>
       ) : projects.length === 0 ? (
         <div
-          className="rounded-xl border p-12 text-center"
+          className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
         >
           <Briefcase
@@ -107,7 +107,7 @@ export default function ProviderProjectsPage() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{
                   backgroundColor: "var(--color-card)",
                   borderColor: isRefunded ? "#10b981" : "var(--color-border)",

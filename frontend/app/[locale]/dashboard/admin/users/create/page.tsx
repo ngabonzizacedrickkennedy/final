@@ -80,7 +80,7 @@ export default function CreateAccountPage() {
         className="max-w-lg"
       >
         <div
-          className="rounded-xl border p-6 space-y-5"
+          className="rounded-2xl border p-6 space-y-5"
           style={{
             backgroundColor: "var(--color-card)",
             borderColor: "var(--color-border)",
@@ -122,13 +122,13 @@ export default function CreateAccountPage() {
                     style={{
                       backgroundColor:
                         form.role === r
-                          ? "var(--color-primary)"
+                          ? "#5B4FE5"
                           : "var(--color-background)",
                       color:
                         form.role === r ? "#ffffff" : "var(--color-neutral-600)",
                       borderColor:
                         form.role === r
-                          ? "var(--color-primary)"
+                          ? "#5B4FE5"
                           : "var(--color-border)",
                     }}
                   >
@@ -157,7 +157,7 @@ export default function CreateAccountPage() {
                     value={form.fullName}
                     placeholder="Jane Smith"
                     onChange={(e) => handleChange("fullName", e.target.value)}
-                    className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 transition"
+                    className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
                     style={{
                       borderColor: "var(--color-border)",
                       backgroundColor: "var(--color-background)",
@@ -187,7 +187,7 @@ export default function CreateAccountPage() {
                     value={form.phone}
                     placeholder="+250 700 000 000"
                     onChange={(e) => handleChange("phone", e.target.value)}
-                    className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 transition"
+                    className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
                     style={{
                       borderColor: "var(--color-border)",
                       backgroundColor: "var(--color-background)",
@@ -216,7 +216,7 @@ export default function CreateAccountPage() {
                   value={form.email}
                   placeholder="staff@platform.com"
                   onChange={(e) => handleChange("email", e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 transition"
+                  className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
                   style={{
                     borderColor: "var(--color-border)",
                     backgroundColor: "var(--color-background)",
@@ -244,7 +244,7 @@ export default function CreateAccountPage() {
                   value={form.temporaryPassword}
                   placeholder="••••••••"
                   onChange={(e) => handleChange("temporaryPassword", e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 transition"
+                  className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
                   style={{
                     borderColor: "var(--color-border)",
                     backgroundColor: "var(--color-background)",
@@ -258,7 +258,7 @@ export default function CreateAccountPage() {
               type="submit"
               disabled={loading}
               className="w-full rounded-lg px-4 py-2 text-sm font-medium text-white transition"
-              style={{ backgroundColor: "var(--color-primary)" }}
+              style={{ backgroundColor: "#5B4FE5" }}
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

@@ -128,8 +128,8 @@ export default function EvaluatorJustificationsPage() {
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: "var(--color-neutral-100)" }}>
-          <ShieldCheck className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
+          style={{ backgroundColor: "#EEF2FF" }}>
+          <ShieldCheck className="h-5 w-5" style={{ color: "#5B4FE5" }} />
         </div>
         <div>
           <h3 style={{ color: "var(--color-primary-800)" }}>Worker Justifications</h3>
@@ -153,7 +153,7 @@ export default function EvaluatorJustificationsPage() {
 
             return (
               <motion.div key={item.claimId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
                 {/* Row header */}
@@ -294,7 +294,7 @@ export default function EvaluatorJustificationsPage() {
                               onClick={() => setEmailModal(item)}
                               disabled={!!actionLoading[item.claimId + "_email"]}
                               className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition mx-auto disabled:opacity-50"
-                              style={{ backgroundColor: "#6366f1" }}>
+                              style={{ backgroundColor: "#5B4FE5" }}>
                               <Mail className="h-4 w-4" />
                               Send Justification Request Email
                             </button>
@@ -316,7 +316,7 @@ export default function EvaluatorJustificationsPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-md rounded-xl border p-6 space-y-4 mx-4"
+            className="w-full max-w-md rounded-2xl border p-6 space-y-4 mx-4"
             style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
             <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>
               {notesModal.type === "validate" ? "Validate Justification" : "Reject Justification"}
@@ -329,12 +329,14 @@ export default function EvaluatorJustificationsPage() {
               onChange={(e) => setNotesText(e.target.value)}
               rows={3}
               placeholder="Optional evaluator notes..."
-              className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none resize-none"
+              className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none resize-none transition"
               style={{
                 borderColor: "var(--color-border)",
                 backgroundColor: "var(--color-background)",
                 color: "var(--color-foreground)",
               }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+              onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
             />
             <div className="flex gap-3">
               <button onClick={confirmAction}
@@ -359,7 +361,7 @@ export default function EvaluatorJustificationsPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-md rounded-xl border p-6 space-y-4 mx-4"
+            className="w-full max-w-md rounded-2xl border p-6 space-y-4 mx-4"
             style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
             <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>Send Justification Request</h5>
             <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
@@ -371,7 +373,7 @@ export default function EvaluatorJustificationsPage() {
               <button onClick={() => handleSendEmail(emailModal)}
                 disabled={!!actionLoading[emailModal.claimId + "_email"]}
                 className="flex-1 flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium text-white transition"
-                style={{ backgroundColor: "#6366f1" }}>
+                style={{ backgroundColor: "#5B4FE5" }}>
                 <Mail className="h-4 w-4" />
                 {actionLoading[emailModal.claimId + "_email"] ? "Sending…" : "Send Email"}
               </button>

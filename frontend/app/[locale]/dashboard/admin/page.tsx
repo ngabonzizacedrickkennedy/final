@@ -11,13 +11,13 @@ import {
 import api from "@/lib/api";
 import { authService } from "@/lib/authService";
 
-const ACCENT = "#D97706";
-const ACCENT_LIGHT = "#FFFBEB";
+const ACCENT = "#5B4FE5";
+const ACCENT_LIGHT = "#EEF2FF";
 
 const CARD_STYLE: React.CSSProperties = {
   backgroundColor: "var(--color-card)",
   border: "1px solid var(--color-border)",
-  borderRadius: 14,
+  borderRadius: 20,
   boxShadow: "var(--shadow-card)",
 };
 
@@ -49,7 +49,7 @@ export default function AdminOverviewPage() {
   });
 
   const stats = [
-    { label: t("totalUsers"), value: loading ? "—" : total, sub: t("totalUsersSub"), icon: <Users className="h-5 w-5" />, iconColor: "#3B82F6", iconBg: "#EFF6FF" },
+    { label: t("totalUsers"), value: loading ? "—" : total, sub: t("totalUsersSub"), icon: <Users className="h-5 w-5" />, iconColor: "#5B4FE5", iconBg: "#EEF2FF" },
     { label: t("activeUsers"), value: loading ? "—" : active, sub: t("activeUsersSub"), icon: <UserCheck className="h-5 w-5" />, iconColor: "#22c55e", iconBg: "#f0fdf4" },
     { label: t("lockedAccounts"), value: loading ? "—" : locked, sub: t("lockedAccountsSub"), icon: <Lock className="h-5 w-5" />, iconColor: "#ef4444", iconBg: "#fef2f2" },
   ];
@@ -65,47 +65,39 @@ export default function AdminOverviewPage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", maxWidth: 1100 }}>
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
-        style={{ borderRadius: 18, padding: "2rem 2.5rem", minHeight: 168, position: "relative", overflow: "hidden", background: "linear-gradient(135deg, #451a03 0%, #92400e 55%, #d97706 100%)" }}>
-        <div style={{ position: "absolute", right: -50, top: -50, height: 220, width: 220, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,255,255,0.09), transparent)", pointerEvents: "none" }} />
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 999, padding: "0.25rem 0.75rem", marginBottom: "1rem", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", backgroundColor: "rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.9)", border: "1px solid rgba(255,255,255,0.2)" }}>
-            <ShieldAlert style={{ width: 11, height: 11 }} />
-            {t("roleBadge")}
-          </div>
-          <h2 style={{ color: "#fff", fontSize: "1.65rem", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.2, marginBottom: "0.375rem" }}>
-            {session?.fullName ? t("welcomeBack", { name: session.fullName }) : t("defaultTitle")}
-          </h2>
-          <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.875rem" }}>{t("subtitle")}</p>
-          <div style={{ marginTop: "1.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Calendar style={{ width: 13, height: 13, color: "rgba(255,255,255,0.4)" }} />
-            <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.4)" }}>{today}</span>
-          </div>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} style={{ ...CARD_STYLE, padding: "1.5rem" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: "0.625rem", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: ACCENT }}>
+          <ShieldAlert style={{ width: 12, height: 12 }} />
+          {t("roleBadge")}
+        </div>
+        <h2 style={{ color: "var(--color-foreground)", fontSize: "1.85rem", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.2, marginBottom: "0.375rem" }}>
+          {session?.fullName ? t("welcomeBack", { name: session.fullName }) : t("defaultTitle")}
+        </h2>
+        <p style={{ color: "var(--color-muted-foreground)", fontSize: "0.875rem" }}>{t("subtitle")}</p>
+        <div style={{ marginTop: "0.875rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <Calendar style={{ width: 13, height: 13, color: "var(--color-muted-foreground)" }} />
+          <span style={{ fontSize: "0.75rem", color: "var(--color-muted-foreground)" }}>{today}</span>
         </div>
       </motion.div>
 
-      <div>
-        <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.13em", color: "var(--color-muted-foreground)", marginBottom: "0.75rem" }}>{t("platformStats")}</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1rem" }}>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+        style={{ ...CARD_STYLE, padding: "1.5rem" }}>
+        <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.13em", color: "var(--color-muted-foreground)", marginBottom: "1.25rem" }}>{t("platformStats")}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "2.5rem" }}>
           {stats.map((s, i) => (
-            <motion.div key={s.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 + i * 0.07 }} style={{ ...CARD_STYLE, padding: "1.25rem" }}>
-              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "0.875rem" }}>
-                <div style={{ height: 40, width: 40, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: s.iconBg, color: s.iconColor, flexShrink: 0 }}>{s.icon}</div>
-                <span style={{ fontSize: "2.25rem", fontWeight: 900, color: s.iconColor, lineHeight: 1 }}>{s.value}</span>
+            <div key={s.label} style={{ minWidth: 130, paddingRight: i < stats.length - 1 ? "2.5rem" : 0, borderRight: i < stats.length - 1 ? "1px solid var(--color-border)" : "none" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: "0.5rem" }}>
+                <span style={{ color: s.iconColor, display: "flex" }}>{s.icon}</span>
+                <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--color-muted-foreground)" }}>{s.label}</p>
               </div>
-              <p style={{ fontSize: "0.875rem", fontWeight: 700, color: "var(--color-foreground)", marginBottom: "0.2rem" }}>{s.label}</p>
-              <p style={{ fontSize: "0.75rem", color: "var(--color-muted-foreground)" }}>{s.sub}</p>
-              {!loading && total > 0 && (
-                <div style={{ marginTop: "0.875rem", height: 4, borderRadius: 999, backgroundColor: "var(--color-border)", overflow: "hidden" }}>
-                  <motion.div initial={{ width: 0 }} animate={{ width: `${Math.round((Number(s.value) / total) * 100)}%` }} transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 + i * 0.07 }} style={{ height: "100%", borderRadius: 999, backgroundColor: s.iconColor }} />
-                </div>
-              )}
-            </motion.div>
+              <p style={{ fontSize: "1.75rem", fontWeight: 800, color: "var(--color-foreground)", lineHeight: 1 }}>{s.value}</p>
+              <p style={{ fontSize: "0.75rem", color: s.iconColor, marginTop: 4, fontWeight: 600 }}>{s.sub}</p>
+            </div>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }} style={{ ...CARD_STYLE, padding: "1.5rem" }}>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }} style={{ ...CARD_STYLE, padding: "1.5rem" }}>
         <p style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.13em", color: "var(--color-muted-foreground)", marginBottom: "1rem" }}>{t("quickActions")}</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.5rem" }}>
           {quickLinks.map((link) => (

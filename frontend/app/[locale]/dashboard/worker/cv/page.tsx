@@ -165,7 +165,7 @@ export default function WorkerCvPage() {
   if (loading) return (
     <div className="flex justify-center py-20">
       <span className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-        style={{ borderColor: "var(--color-primary)" }} />
+        style={{ borderColor: "#5B4FE5" }} />
     </div>
   );
 
@@ -182,14 +182,14 @@ export default function WorkerCvPage() {
 
       {existing && (
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border"
+          className="rounded-2xl border"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
           <div className="flex items-center gap-4 p-4">
             <div className="flex items-center justify-center h-12 w-12 rounded-full flex-shrink-0"
-              style={{ backgroundColor: "var(--color-primary-50, #f5f5f5)" }}>
+              style={{ backgroundColor: "#EEF2FF" }}>
               {ratingProcessing
-                ? <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--color-primary)" }} />
+                ? <Loader2 className="h-6 w-6 animate-spin" style={{ color: "#5B4FE5" }} />
                 : <Star className="h-6 w-6" style={{ color: "#f59e0b" }} />}
             </div>
 
@@ -202,7 +202,7 @@ export default function WorkerCvPage() {
                   AI is processing your profile…
                 </p>
               ) : (
-                <p className="text-2xl font-bold" style={{ color: "var(--color-primary)" }}>
+                <p className="text-2xl font-bold" style={{ color: "#5B4FE5" }}>
                   {existing.ratingScore.toFixed(1)}
                   <span className="text-sm font-normal ml-1" style={{ color: "var(--color-muted-foreground)" }}>/10</span>
                 </p>
@@ -213,7 +213,7 @@ export default function WorkerCvPage() {
               {existing.cvFileUrl && (
                 <a href={existing.cvFileUrl} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-1 text-sm"
-                  style={{ color: "var(--color-primary)" }}>
+                  style={{ color: "#5B4FE5" }}>
                   <FileText className="h-4 w-4" />
                   View CV
                 </a>
@@ -221,7 +221,7 @@ export default function WorkerCvPage() {
               <button
                 onClick={() => setShowReasoning((v) => !v)}
                 className="flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-80"
-                style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)", backgroundColor: "transparent" }}>
+                style={{ borderColor: "#5B4FE5", color: "#5B4FE5", backgroundColor: "transparent" }}>
                 <MessageSquare className="h-3.5 w-3.5" />
                 {showReasoning ? "Hide" : "Reason"}
                 {showReasoning ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -263,8 +263,8 @@ export default function WorkerCvPage() {
           <motion.div
             initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
             className="flex items-center gap-3 rounded-xl border px-4 py-3"
-            style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-primary)", borderStyle: "dashed" }}>
-            <Loader2 className="h-4 w-4 animate-spin flex-shrink-0" style={{ color: "var(--color-primary)" }} />
+            style={{ backgroundColor: "var(--color-card)", borderColor: "#5B4FE5", borderStyle: "dashed" }}>
+            <Loader2 className="h-4 w-4 animate-spin flex-shrink-0" style={{ color: "#5B4FE5" }} />
             <p className="text-sm" style={{ color: "var(--color-foreground)" }}>
               The AI is analyzing your profile and generating your new rating score and feedback. This usually takes a few seconds…
             </p>
@@ -273,7 +273,7 @@ export default function WorkerCvPage() {
       </AnimatePresence>
 
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6"
+        className="rounded-2xl border p-6"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="space-y-1.5">
@@ -283,12 +283,14 @@ export default function WorkerCvPage() {
             <div className="relative">
               <select
                 className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none appearance-none pr-8"
-                style={inputStyle}
+                style={{ ...inputStyle, transition: "border-color 0.15s, box-shadow 0.15s" }}
                 value={fieldDropdown}
                 onChange={(e) => {
                   setFieldDropdown(e.target.value);
                   setShowCustom(e.target.value === "Other (type below)");
-                }}>
+                }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}>
                 <option value="">— Select your field —</option>
                 {FIELD_OPTIONS.map((f) => (
                   <option key={f} value={f}>{f}</option>
@@ -299,10 +301,12 @@ export default function WorkerCvPage() {
             </div>
             {showCustom && (
               <input type="text" className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none"
-                style={inputStyle}
+                style={{ ...inputStyle, transition: "border-color 0.15s, box-shadow 0.15s" }}
                 placeholder="Type your specific field of expertise"
                 value={customField}
-                onChange={(e) => setCustomField(e.target.value)} />
+                onChange={(e) => setCustomField(e.target.value)}
+                onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
             )}
           </div>
 
@@ -313,7 +317,9 @@ export default function WorkerCvPage() {
             <input {...register("yearsOfExperience", { valueAsNumber: true })} type="number"
               min={0} max={50} placeholder="5"
               className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none"
-              style={{ ...inputStyle, borderColor: errors.yearsOfExperience ? "#ef4444" : "var(--color-border)" }} />
+              style={{ ...inputStyle, borderColor: errors.yearsOfExperience ? "#ef4444" : "var(--color-border)", transition: "border-color 0.15s, box-shadow 0.15s" }}
+              onFocus={(e) => { if (!errors.yearsOfExperience) { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; } }}
+              onBlurCapture={(e) => { e.currentTarget.style.borderColor = errors.yearsOfExperience ? "#ef4444" : "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
             {errors.yearsOfExperience && (
               <p className="text-xs" style={{ color: "#ef4444" }}>{errors.yearsOfExperience.message}</p>
             )}
@@ -329,7 +335,9 @@ export default function WorkerCvPage() {
             <textarea {...register("additionalCredentials")} rows={4}
               placeholder="e.g. Licensed General Contractor, OSHA Certified, Diploma in Civil Engineering, 5-star rating on previous platform…"
               className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none resize-none"
-              style={{ ...inputStyle }} />
+              style={{ ...inputStyle, transition: "border-color 0.15s, box-shadow 0.15s" }}
+              onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+              onBlurCapture={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
             <p className="text-xs" style={{ color: "var(--color-muted-foreground)" }}>
               List your certifications, licenses, diplomas, or notable achievements. The AI uses this to raise your score.
             </p>
@@ -352,7 +360,7 @@ export default function WorkerCvPage() {
 
           <button type="submit" disabled={saving || ratingProcessing}
             className="w-full rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-60"
-            style={{ backgroundColor: "var(--color-primary)" }}>
+            style={{ backgroundColor: "#5B4FE5" }}>
             {saving ? (
               <span className="flex items-center justify-center gap-2">
                 <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />

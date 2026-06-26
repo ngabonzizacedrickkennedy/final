@@ -26,7 +26,7 @@ const initials = (name: string) =>
   name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
 
 const colorForId = (id: string) => {
-  const colors = ["#7c3aed", "#0ea5e9", "#22c55e", "#f59e0b", "#ef4444", "#ec4899"];
+  const colors = ["#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA"];
   let h = 0;
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % colors.length;
   return colors[h];
@@ -204,7 +204,7 @@ export default function MessagesPage({ role }: { role: "PROVIDER" | "WORKER" }) 
 
   return (
     <div
-      className="flex rounded-xl overflow-hidden border"
+      className="flex rounded-2xl overflow-hidden border"
       style={{
         height: "calc(100vh - 88px)",
         borderColor: "var(--color-border)",
@@ -231,7 +231,7 @@ export default function MessagesPage({ role }: { role: "PROVIDER" | "WORKER" }) 
         <div className="flex-1 overflow-y-auto">
           {loadingContacts ? (
             <div className="flex justify-center py-8">
-              <Loader2 className="h-5 w-5 animate-spin" style={{ color: "var(--color-primary)" }} />
+              <Loader2 className="h-5 w-5 animate-spin" style={{ color: "#5B4FE5" }} />
             </div>
           ) : filteredContacts.length === 0 ? (
             <p className="text-center text-xs py-8 px-4" style={{ color: "var(--color-muted-foreground)" }}>
@@ -310,7 +310,7 @@ export default function MessagesPage({ role }: { role: "PROVIDER" | "WORKER" }) 
             <div className="flex-1 overflow-y-auto p-4 space-y-3" style={{ backgroundColor: "var(--color-background)" }}>
               {loadingMessages ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="h-5 w-5 animate-spin" style={{ color: "var(--color-primary)" }} />
+                  <Loader2 className="h-5 w-5 animate-spin" style={{ color: "#5B4FE5" }} />
                 </div>
               ) : messages.length === 0 ? (
                 <div className="text-center py-10">
@@ -350,7 +350,7 @@ export default function MessagesPage({ role }: { role: "PROVIDER" | "WORKER" }) 
                         <div
                           className="rounded-2xl px-4 py-2.5 text-sm"
                           style={{
-                            backgroundColor: isMe ? "var(--color-primary)" : "var(--color-card)",
+                            backgroundColor: isMe ? "#5B4FE5" : "var(--color-card)",
                             color: isMe ? "#ffffff" : "var(--color-foreground)",
                             borderBottomRightRadius: isMe ? "4px" : undefined,
                             borderBottomLeftRadius: !isMe ? "4px" : undefined,
@@ -398,7 +398,7 @@ export default function MessagesPage({ role }: { role: "PROVIDER" | "WORKER" }) 
                   onClick={sendMessage}
                   disabled={!input.trim() || sending}
                   className="flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center transition disabled:opacity-40"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {sending
                     ? <Loader2 className="h-4 w-4 text-white animate-spin" />

@@ -133,7 +133,7 @@ export default function RefundOfficeClaimsPage() {
       </div>
 
       {claims.length === 0 ? (
-        <div className="rounded-xl border py-16 text-center"
+        <div className="rounded-2xl border py-16 text-center"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <CheckCircle className="h-8 w-8 mx-auto mb-3" style={{ color: "#22c55e" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
@@ -155,7 +155,7 @@ export default function RefundOfficeClaimsPage() {
                 key={claim.id}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
               >
                 {/* Header */}
@@ -166,7 +166,7 @@ export default function RefundOfficeClaimsPage() {
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs px-2 py-0.5 rounded-full font-medium text-white"
-                        style={{ backgroundColor: "#6366f1" }}>
+                        style={{ backgroundColor: "#5B4FE5" }}>
                         Refund Pending
                       </span>
                       {claim.projectBudget && (
@@ -226,7 +226,7 @@ export default function RefundOfficeClaimsPage() {
                               {claim.proofDocumentUrls.map((url, i) => (
                                 <a key={i} href={url} target="_blank" rel="noopener noreferrer"
                                   className="flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition hover:opacity-80"
-                                  style={{ borderColor: "var(--color-border)", color: "var(--color-primary-600)" }}>
+                                  style={{ borderColor: "var(--color-border)", color: "#5B4FE5" }}>
                                   <Eye className="h-3 w-3" /> Document {i + 1}
                                 </a>
                               ))}
@@ -238,14 +238,14 @@ export default function RefundOfficeClaimsPage() {
                         {messages.length > 0 && (
                           <div className="space-y-2">
                             <div className="flex items-center gap-2">
-                              <MessageSquare className="h-4 w-4" style={{ color: "var(--color-primary-600)" }} />
+                              <MessageSquare className="h-4 w-4" style={{ color: "#5B4FE5" }} />
                               <p className="text-xs font-medium" style={{ color: "var(--color-foreground)" }}>
                                 Message Evidence ({messages.length} messages)
                               </p>
                               <button
                                 onClick={() => setMsgExpanded(prev => ({ ...prev, [claim.id]: !prev[claim.id] }))}
                                 className="text-xs"
-                                style={{ color: "var(--color-primary-600)" }}>
+                                style={{ color: "#5B4FE5" }}>
                                 {msgExpanded[claim.id] ? "Hide" : "View"}
                               </button>
                             </div>
@@ -287,7 +287,7 @@ export default function RefundOfficeClaimsPage() {
                         )}
 
                         {/* AI Validate Apology section */}
-                        <div className="rounded-xl border p-4 space-y-3"
+                        <div className="rounded-2xl border p-4 space-y-3"
                           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)" }}>
                           <div className="flex items-center justify-between gap-3">
                             <div>
@@ -302,7 +302,7 @@ export default function RefundOfficeClaimsPage() {
                               onClick={() => handleAiValidate(claim)}
                               disabled={aiLoading[claim.id]}
                               className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-white flex-shrink-0 transition disabled:opacity-50"
-                              style={{ backgroundColor: "#7c3aed" }}>
+                              style={{ backgroundColor: "#5B4FE5" }}>
                               {aiLoading[claim.id] ? (
                                 <><span className="h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin" /> Analysing…</>
                               ) : (

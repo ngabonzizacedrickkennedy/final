@@ -30,7 +30,7 @@ function daysUntil(deadline: string) {
 
 const initials = (name: string) => name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
 const avatarColor = (id: string) => {
-  const colors = ["#7c3aed", "#0ea5e9", "#22c55e", "#f59e0b", "#ef4444", "#ec4899"];
+  const colors = ["#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA"];
   let h = 0;
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % colors.length;
   return colors[h];
@@ -128,24 +128,25 @@ export default function AdminProjectsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-4 gap-4">
-        {[
-          { label: "Open",      count: openProjects.length,                                    color: "#22c55e" },
-          { label: "Assigned",  count: assignedProjects.length,                                color: "#3b82f6" },
-          { label: "Completed", count: projects.filter(p => p.status === "COMPLETED").length,  color: "#8b5cf6" },
-          { label: "Failed",    count: projects.filter(p => p.status === "FAILED").length,     color: "#ef4444" },
-        ].map(s => (
-          <div key={s.label} className="rounded-xl border p-4 text-center"
-            style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-            <p className="text-2xl font-bold" style={{ color: s.color }}>{s.count}</p>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
-          </div>
-        ))}
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+        <div className="flex flex-wrap gap-8">
+          {[
+            { label: "Open",      count: openProjects.length,                                    color: "#22c55e" },
+            { label: "Assigned",  count: assignedProjects.length,                                color: "#3b82f6" },
+            { label: "Completed", count: projects.filter(p => p.status === "COMPLETED").length,  color: "#8b5cf6" },
+            { label: "Failed",    count: projects.filter(p => p.status === "FAILED").length,     color: "#ef4444" },
+          ].map((s, i, arr) => (
+            <div key={s.label} style={{ paddingRight: i < arr.length - 1 ? "2rem" : 0, borderRight: i < arr.length - 1 ? "1px solid var(--color-border)" : "none" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{s.count}</p>
+              <p className="text-xs mt-0.5 font-medium" style={{ color: s.color }}>{s.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--color-primary)" }} />
+          <Loader2 className="h-6 w-6 animate-spin" style={{ color: "#5B4FE5" }} />
         </div>
       ) : (
         <>
@@ -224,7 +225,7 @@ function ProjectCard({
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04 }}
-      className="rounded-xl border overflow-hidden"
+      className="rounded-2xl border overflow-hidden"
       style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
     >
       {/* Collapsed header */}
@@ -241,8 +242,8 @@ function ProjectCard({
           </div>
         ) : (
           <div className="h-12 w-12 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: "var(--color-primary-100)" }}>
-            <Briefcase className="h-5 w-5" style={{ color: "var(--color-primary-600)" }} />
+            style={{ backgroundColor: "#EEF2FF" }}>
+            <Briefcase className="h-5 w-5" style={{ color: "#5B4FE5" }} />
           </div>
         )}
 
@@ -253,7 +254,7 @@ function ProjectCard({
             </span>
             {project.categoryDisplayName && (
               <span className="text-xs px-1.5 py-0.5 rounded-full"
-                style={{ backgroundColor: "var(--color-primary-100)", color: "var(--color-primary-700)" }}>
+                style={{ backgroundColor: "#EEF2FF", color: "#5B4FE5" }}>
                 {project.categoryDisplayName}
               </span>
             )}
@@ -430,7 +431,7 @@ function ProjectCard({
                         <button onClick={() => onLoadCandidates(project.id)}
                           disabled={candidateLoading === project.id}
                           className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-white transition"
-                          style={{ backgroundColor: "var(--color-primary)" }}>
+                          style={{ backgroundColor: "#5B4FE5" }}>
                           {candidateLoading === project.id
                             ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
                             : <Star className="h-3.5 w-3.5" />}
@@ -500,8 +501,8 @@ function ProjectCard({
                                   </div>
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-1">
-                                      <Award className="h-3.5 w-3.5" style={{ color: "var(--color-primary)" }} />
-                                      <span className="text-xs font-medium" style={{ color: "var(--color-primary)" }}>
+                                      <Award className="h-3.5 w-3.5" style={{ color: "#5B4FE5" }} />
+                                      <span className="text-xs font-medium" style={{ color: "#5B4FE5" }}>
                                         {w.rankScore.toFixed(0)}% match
                                       </span>
                                     </div>

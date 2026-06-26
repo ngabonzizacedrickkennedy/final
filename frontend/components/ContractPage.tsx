@@ -105,7 +105,7 @@ export default function ContractPage({ role }: { role: "PROVIDER" | "WORKER" }) 
 
   if (loading) return (
     <div className="flex justify-center py-20">
-      <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--color-primary)" }} />
+      <Loader2 className="h-6 w-6 animate-spin" style={{ color: "#5B4FE5" }} />
     </div>
   );
 
@@ -127,7 +127,7 @@ export default function ContractPage({ role }: { role: "PROVIDER" | "WORKER" }) 
       </div>
 
       {contracts.length === 0 ? (
-        <div className="rounded-xl border p-12 text-center"
+        <div className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <FileSignature className="mx-auto mb-3 h-10 w-10" style={{ color: "var(--color-neutral-300)" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>No contracts yet</p>
@@ -146,7 +146,7 @@ export default function ContractPage({ role }: { role: "PROVIDER" | "WORKER" }) 
             return (
               <motion.div key={c.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
                 <div className="p-5 space-y-4">
                   <div className="flex items-start justify-between gap-3">
@@ -197,7 +197,7 @@ export default function ContractPage({ role }: { role: "PROVIDER" | "WORKER" }) 
                     {!mySigned && (
                       <button onClick={() => sign(c.id)} disabled={signing === c.id}
                         className="flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-medium text-white transition"
-                        style={{ backgroundColor: "var(--color-primary)" }}>
+                        style={{ backgroundColor: "#5B4FE5" }}>
                         {signing === c.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileSignature className="h-3.5 w-3.5" />}
                         {signing === c.id ? "Signing…" : "Sign Contract"}
                       </button>

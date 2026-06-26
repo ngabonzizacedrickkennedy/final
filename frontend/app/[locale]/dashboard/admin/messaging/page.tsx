@@ -75,7 +75,7 @@ export default function AdminMessagingPage() {
       <div className="flex gap-4 flex-1 min-h-0" style={{ height: "calc(100vh - 220px)" }}>
         {/* Provider list */}
         <div
-          className="w-72 flex-shrink-0 flex flex-col rounded-xl overflow-hidden"
+          className="w-72 flex-shrink-0 flex flex-col rounded-2xl overflow-hidden"
           style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}
         >
           <div className="p-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
@@ -94,7 +94,10 @@ export default function AdminMessagingPage() {
                   backgroundColor: "var(--color-input)",
                   border: "1px solid var(--color-border)",
                   color: "var(--color-foreground)",
+                  transition: "border-color 0.15s, box-shadow 0.15s",
                 }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
               />
             </div>
           </div>
@@ -120,7 +123,7 @@ export default function AdminMessagingPage() {
                     onClick={() => { setSelected(p); setSentTo(null); }}
                     className="w-full flex items-center gap-3 px-3 py-3 text-left transition-colors"
                     style={{
-                      backgroundColor: isSelected ? "var(--color-accent)" : "transparent",
+                      backgroundColor: isSelected ? "#EEF2FF" : "transparent",
                       borderBottom: "1px solid var(--color-border)",
                     }}
                   >
@@ -167,7 +170,7 @@ export default function AdminMessagingPage() {
         </div>
 
         {/* Compose panel */}
-        <div className="flex-1 flex flex-col rounded-xl overflow-hidden"
+        <div className="flex-1 flex flex-col rounded-2xl overflow-hidden"
           style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}>
           {!selected ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-3">
@@ -244,7 +247,10 @@ export default function AdminMessagingPage() {
                       backgroundColor: "var(--color-input)",
                       border: "1px solid var(--color-border)",
                       color: "var(--color-foreground)",
+                      transition: "border-color 0.15s, box-shadow 0.15s",
                     }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
                 </div>
 
@@ -262,7 +268,10 @@ export default function AdminMessagingPage() {
                       border: "1px solid var(--color-border)",
                       color: "var(--color-foreground)",
                       minHeight: "180px",
+                      transition: "border-color 0.15s, box-shadow 0.15s",
                     }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
                 </div>
 
@@ -275,7 +284,7 @@ export default function AdminMessagingPage() {
                     onClick={handleSend}
                     disabled={sending || !subject.trim() || !message.trim()}
                     className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity disabled:opacity-50"
-                    style={{ backgroundColor: "var(--color-primary)", color: "var(--color-primary-foreground)" }}
+                    style={{ backgroundColor: "#5B4FE5", color: "#fff" }}
                   >
                     {sending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

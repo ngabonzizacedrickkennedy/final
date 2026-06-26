@@ -108,7 +108,7 @@ export default function EvaluatorProfilePage() {
   }
 
   const inputClass =
-    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition";
+    "w-full rounded-lg border px-3 py-2 text-sm focus:outline-none transition";
   const inputStyle = {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-background)",
@@ -118,6 +118,14 @@ export default function EvaluatorProfilePage() {
     borderColor: "var(--color-border)",
     backgroundColor: "var(--color-neutral-50)",
     color: "var(--color-foreground)",
+  };
+  const onAccentFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    e.currentTarget.style.borderColor = "#5B4FE5";
+    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)";
+  };
+  const onAccentBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    e.currentTarget.style.borderColor = "var(--color-border)";
+    e.currentTarget.style.boxShadow = "none";
   };
 
   return (
@@ -144,7 +152,7 @@ export default function EvaluatorProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -155,7 +163,7 @@ export default function EvaluatorProfilePage() {
             <button
               onClick={() => setEditingAccount(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               Edit
             </button>
@@ -178,6 +186,8 @@ export default function EvaluatorProfilePage() {
                 readOnly={!editingAccount}
                 value={editingAccount ? accountForm.fullName : (user?.fullName || "")}
                 onChange={(e) => setAccountForm((p) => ({ ...p, fullName: e.target.value }))}
+                onFocus={editingAccount ? onAccentFocus : undefined}
+                onBlur={editingAccount ? onAccentBlur : undefined}
               />
             </div>
             <div className="space-y-1">
@@ -203,6 +213,8 @@ export default function EvaluatorProfilePage() {
                 readOnly={!editingAccount}
                 value={editingAccount ? accountForm.phone : (user?.phone || "")}
                 onChange={(e) => setAccountForm((p) => ({ ...p, phone: e.target.value }))}
+                onFocus={editingAccount ? onAccentFocus : undefined}
+                onBlur={editingAccount ? onAccentBlur : undefined}
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -232,7 +244,7 @@ export default function EvaluatorProfilePage() {
                   onClick={saveAccount}
                   disabled={savingAccount}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingAccount ? "Saving…" : "Save Changes"}
                 </button>
@@ -258,7 +270,7 @@ export default function EvaluatorProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>
@@ -276,6 +288,8 @@ export default function EvaluatorProfilePage() {
               placeholder="Enter current password"
               value={pwForm.currentPassword}
               onChange={(e) => setPwForm((p) => ({ ...p, currentPassword: e.target.value }))}
+              onFocus={onAccentFocus}
+              onBlur={onAccentBlur}
             />
           </div>
           <div className="space-y-1">
@@ -289,6 +303,8 @@ export default function EvaluatorProfilePage() {
               placeholder="Min 8 chars, uppercase, lowercase, number, special"
               value={pwForm.newPassword}
               onChange={(e) => setPwForm((p) => ({ ...p, newPassword: e.target.value }))}
+              onFocus={onAccentFocus}
+              onBlur={onAccentBlur}
             />
           </div>
           <div className="space-y-1">
@@ -302,6 +318,8 @@ export default function EvaluatorProfilePage() {
               placeholder="Repeat new password"
               value={pwForm.confirm}
               onChange={(e) => setPwForm((p) => ({ ...p, confirm: e.target.value }))}
+              onFocus={onAccentFocus}
+              onBlur={onAccentBlur}
             />
           </div>
           <div>
@@ -309,7 +327,7 @@ export default function EvaluatorProfilePage() {
               onClick={changePassword}
               disabled={savingPw || !pwForm.currentPassword || !pwForm.newPassword}
               className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-              style={{ backgroundColor: "var(--color-primary)" }}
+              style={{ backgroundColor: "#5B4FE5" }}
             >
               {savingPw ? "Updating…" : "Update Password"}
             </button>
@@ -322,7 +340,7 @@ export default function EvaluatorProfilePage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center justify-between">
@@ -338,7 +356,7 @@ export default function EvaluatorProfilePage() {
             <button
               onClick={() => setEditingProfile(true)}
               className="text-sm font-medium"
-              style={{ color: "var(--color-primary)" }}
+              style={{ color: "#5B4FE5" }}
             >
               {profile.department || profile.specialization ? "Edit" : "Set Up"}
             </button>
@@ -361,6 +379,8 @@ export default function EvaluatorProfilePage() {
                 placeholder="e.g. Claims Review"
                 value={profile.department}
                 onChange={(e) => setProfile((p) => ({ ...p, department: e.target.value }))}
+                onFocus={editingProfile ? onAccentFocus : undefined}
+                onBlur={editingProfile ? onAccentBlur : undefined}
               />
             </div>
             <div className="space-y-1">
@@ -375,6 +395,8 @@ export default function EvaluatorProfilePage() {
                 placeholder="e.g. Service Failure Assessment"
                 value={profile.specialization}
                 onChange={(e) => setProfile((p) => ({ ...p, specialization: e.target.value }))}
+                onFocus={editingProfile ? onAccentFocus : undefined}
+                onBlur={editingProfile ? onAccentBlur : undefined}
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -390,6 +412,8 @@ export default function EvaluatorProfilePage() {
                   placeholder="e.g. Rwanda"
                   value={profile.country}
                   onChange={(e) => setProfile((p) => ({ ...p, country: e.target.value }))}
+                  onFocus={editingProfile ? onAccentFocus : undefined}
+                  onBlur={editingProfile ? onAccentBlur : undefined}
                 />
               </div>
               <div className="space-y-1">
@@ -404,6 +428,8 @@ export default function EvaluatorProfilePage() {
                   placeholder="e.g. Kigali"
                   value={profile.city}
                   onChange={(e) => setProfile((p) => ({ ...p, city: e.target.value }))}
+                  onFocus={editingProfile ? onAccentFocus : undefined}
+                  onBlur={editingProfile ? onAccentBlur : undefined}
                 />
               </div>
             </div>
@@ -414,7 +440,7 @@ export default function EvaluatorProfilePage() {
                   onClick={saveProfile}
                   disabled={savingProfile}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition"
-                  style={{ backgroundColor: "var(--color-primary)" }}
+                  style={{ backgroundColor: "#5B4FE5" }}
                 >
                   {savingProfile ? "Saving…" : "Save Profile"}
                 </button>

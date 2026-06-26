@@ -271,7 +271,7 @@ export default function WorkerInterviewPage() {
         </p>
         <a href="/dashboard/worker/cv"
           className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white mt-2"
-          style={{ backgroundColor: "var(--color-primary)" }}>
+          style={{ backgroundColor: "#5B4FE5" }}>
           Go to My CV
         </a>
       </div>
@@ -291,7 +291,7 @@ export default function WorkerInterviewPage() {
         </p>
         <a href="/dashboard/worker/profile"
           className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white"
-          style={{ backgroundColor: "var(--color-primary)" }}>
+          style={{ backgroundColor: "#5B4FE5" }}>
           Complete Profile
         </a>
       </div>
@@ -312,7 +312,7 @@ export default function WorkerInterviewPage() {
         {stage === "setup" && (
           <motion.div key="setup" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="space-y-5">
-            <div className="rounded-xl border p-5 space-y-4"
+            <div className="rounded-2xl border p-5 space-y-4"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
               <h5 className="font-semibold" style={{ color: "var(--color-foreground)" }}>Camera & Microphone Setup</h5>
               <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
@@ -353,7 +353,7 @@ export default function WorkerInterviewPage() {
               {!cameraOk && !cameraErr && (
                 <button onClick={startCamera}
                   className="w-full flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-medium text-white"
-                  style={{ backgroundColor: "var(--color-primary)" }}>
+                  style={{ backgroundColor: "#5B4FE5" }}>
                   <Camera className="h-4 w-4" />
                   Enable Camera & Microphone
                 </button>
@@ -390,7 +390,7 @@ export default function WorkerInterviewPage() {
               onClick={() => setStage("ready")}
               disabled={!cameraOk}
               className="w-full flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold text-white transition disabled:opacity-40"
-              style={{ backgroundColor: "var(--color-primary)" }}>
+              style={{ backgroundColor: "#5B4FE5" }}>
               I&apos;m Ready — Begin Interview
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -400,11 +400,11 @@ export default function WorkerInterviewPage() {
         {/* ─── Stage: gate (start screen) ─── */}
         {stage === "gate" && (
           <motion.div key="gate" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <div className="rounded-xl border p-8 space-y-5 text-center"
+            <div className="rounded-2xl border p-8 space-y-5 text-center"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
               <div className="h-16 w-16 rounded-full flex items-center justify-center mx-auto"
-                style={{ backgroundColor: "#7c3aed20" }}>
-                <Video className="h-8 w-8" style={{ color: "#7c3aed" }} />
+                style={{ backgroundColor: "#5B4FE520" }}>
+                <Video className="h-8 w-8" style={{ color: "#5B4FE5" }} />
               </div>
               <h4 className="font-bold" style={{ color: "var(--color-foreground)" }}>AI Video Interview</h4>
               <p className="text-sm max-w-md mx-auto" style={{ color: "var(--color-muted-foreground)" }}>
@@ -421,7 +421,7 @@ export default function WorkerInterviewPage() {
                 ].map((it) => (
                   <div key={it.text} className="flex items-center gap-2 rounded-lg px-3 py-2"
                     style={{ backgroundColor: "var(--color-neutral-50)" }}>
-                    <span style={{ color: "var(--color-primary)" }}>{it.icon}</span>
+                    <span style={{ color: "#5B4FE5" }}>{it.icon}</span>
                     <span style={{ color: "var(--color-foreground)" }}>{it.text}</span>
                   </div>
                 ))}
@@ -429,7 +429,7 @@ export default function WorkerInterviewPage() {
               <button
                 onClick={() => { setStage("setup"); startCamera(); }}
                 className="inline-flex items-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white"
-                style={{ backgroundColor: "#7c3aed" }}>
+                style={{ backgroundColor: "#5B4FE5" }}>
                 <Camera className="h-4 w-4" />
                 Set Up Camera
               </button>
@@ -441,12 +441,12 @@ export default function WorkerInterviewPage() {
         {stage === "ready" && (
           <motion.div key="ready" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="space-y-5">
-            <div className="rounded-xl border p-5"
+            <div className="rounded-2xl border p-5"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
               <div className="flex gap-2 mb-4">
                 {QUESTIONS.map((_, i) => (
                   <div key={i} className="flex-1 h-1.5 rounded-full"
-                    style={{ backgroundColor: "var(--color-border)" }} />
+                    style={{ backgroundColor: i <= currentQ ? "#5B4FE5" : "var(--color-border)" }} />
                 ))}
               </div>
               <p className="text-sm font-medium mb-4" style={{ color: "var(--color-muted-foreground)" }}>
@@ -471,7 +471,7 @@ export default function WorkerInterviewPage() {
           <motion.div key="question" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="space-y-4">
             {/* Timer + question */}
-            <div className="rounded-xl border p-5 space-y-3"
+            <div className="rounded-2xl border p-5 space-y-3"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase" style={{ color: "var(--color-muted-foreground)" }}>
@@ -509,10 +509,12 @@ export default function WorkerInterviewPage() {
                 </label>
                 <textarea
                   className="w-full h-32 rounded-lg border px-3 py-2 text-sm focus:outline-none resize-none"
-                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)" }}
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-foreground)", transition: "border-color 0.15s, box-shadow 0.15s" }}
                   placeholder={speechSupported ? "Your spoken words will appear here automatically…" : "Type key points of your answer here…"}
                   value={transcript}
-                  onChange={(e) => setTranscript(e.target.value)} />
+                  onChange={(e) => setTranscript(e.target.value)}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
                 {interimTranscript && (
                   <p className="text-xs px-1 italic" style={{ color: "var(--color-muted-foreground)" }}>
                     {interimTranscript}
@@ -564,7 +566,7 @@ export default function WorkerInterviewPage() {
         {stage === "reviewing" && (
           <motion.div key="reviewing" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="space-y-5">
-            <div className="rounded-xl border p-5"
+            <div className="rounded-2xl border p-5"
               style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
               <h5 className="font-semibold mb-4" style={{ color: "var(--color-foreground)" }}>
                 Review Your Answers
@@ -584,7 +586,7 @@ export default function WorkerInterviewPage() {
             </div>
             <button onClick={submitInterview} disabled={submitting}
               className="w-full flex items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold text-white"
-              style={{ backgroundColor: "var(--color-primary)" }}>
+              style={{ backgroundColor: "#5B4FE5" }}>
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {submitting ? "Submitting…" : "Submit Interview to Admin"}
             </button>
@@ -605,7 +607,7 @@ export default function WorkerInterviewPage() {
             </p>
 
             {existingInterview && (
-              <div className="max-w-sm mx-auto rounded-xl border p-4 text-left space-y-3"
+              <div className="max-w-sm mx-auto rounded-2xl border p-4 text-left space-y-3"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
                 <div className="flex items-center justify-between text-sm">
                   <span style={{ color: "var(--color-muted-foreground)" }}>Status</span>
@@ -644,7 +646,7 @@ export default function WorkerInterviewPage() {
 
             <a href="/dashboard/worker"
               className="inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white"
-              style={{ backgroundColor: "var(--color-primary)" }}>
+              style={{ backgroundColor: "#5B4FE5" }}>
               Back to Dashboard
             </a>
           </motion.div>

@@ -48,8 +48,8 @@ export default function SystemAccountPage() {
           label: "Active Assigned Projects",
           value: data.accountsWithPendingFunds.toString(),
           sub: "Projects currently locked with a worker",
-          icon: <Users className="h-5 w-5" style={{ color: "#6366f1" }} />,
-          color: "#6366f1",
+          icon: <Users className="h-5 w-5" style={{ color: "#5B4FE5" }} />,
+          color: "#5B4FE5",
         },
         {
           label: "Total Registered Accounts",
@@ -88,38 +88,30 @@ export default function SystemAccountPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {stats.map((s, i) => (
-              <motion.div key={s.label}
-                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="rounded-xl border p-5"
-                style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
-                    <p className="text-2xl font-bold mt-1" style={{ color: "var(--color-foreground)" }}>
-                      {s.value}
-                    </p>
-                    <p className="text-xs mt-1" style={{ color: "var(--color-muted-foreground)" }}>{s.sub}</p>
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+            <div className="flex flex-wrap gap-8">
+              {stats.map((s, i, arr) => (
+                <div key={s.label} style={{ paddingRight: i < arr.length - 1 ? "2rem" : 0, borderRight: i < arr.length - 1 ? "1px solid var(--color-border)" : "none" }}>
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span style={{ color: s.color }}>{s.icon}</span>
+                    <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
                   </div>
-                  <div className="h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: s.color + "20" }}>
-                    {s.icon}
-                  </div>
+                  <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{s.value}</p>
+                  <p className="text-xs mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>{s.sub}</p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </motion.div>
 
-          <div className="rounded-xl border p-5 space-y-3"
+          <div className="rounded-2xl border p-5 space-y-3"
             style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
             <p className="text-sm font-semibold" style={{ color: "var(--color-foreground)" }}>
               How System Account Works
             </p>
             <ul className="space-y-2 text-sm" style={{ color: "var(--color-muted-foreground)" }}>
               <li className="flex items-start gap-2">
-                <span className="mt-1 h-2 w-2 rounded-full flex-shrink-0" style={{ backgroundColor: "#6366f1" }} />
+                <span className="mt-1 h-2 w-2 rounded-full flex-shrink-0" style={{ backgroundColor: "#5B4FE5" }} />
                 When a provider funds a project, the budget is deposited into their system account
                 and held until the project concludes (success or refund).
               </li>

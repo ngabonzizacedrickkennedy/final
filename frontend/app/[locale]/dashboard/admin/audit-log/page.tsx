@@ -356,9 +356,9 @@ export default function AuditLogPage() {
         <div className="flex items-center gap-3">
           <div
             className="h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: "var(--color-neutral-100)" }}
+            style={{ backgroundColor: "#EEF2FF" }}
           >
-            <ShieldCheck className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
+            <ShieldCheck className="h-5 w-5" style={{ color: "#5B4FE5" }} />
           </div>
           <div>
             <h3 style={{ color: "var(--color-primary-800)" }}>Audit Log</h3>
@@ -384,7 +384,7 @@ export default function AuditLogPage() {
             onClick={handleExport}
             disabled={exporting}
             className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-60"
-            style={{ backgroundColor: "var(--color-primary)" }}
+            style={{ backgroundColor: "#5B4FE5" }}
           >
             <Download className="h-4 w-4" />
             {exporting ? "Exporting…" : "Export CSV"}
@@ -394,7 +394,7 @@ export default function AuditLogPage() {
 
       {/* Filters */}
       <div
-        className="rounded-xl border p-4 space-y-4"
+        className="rounded-2xl border p-4 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div className="flex items-center gap-2 mb-1">
@@ -418,7 +418,7 @@ export default function AuditLogPage() {
           <select
             value={actorId}
             onChange={(e) => { setActorId(e.target.value); setPage(0); }}
-            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition"
+            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
             style={{
               borderColor: "var(--color-border)",
               backgroundColor: "var(--color-background)",
@@ -439,7 +439,7 @@ export default function AuditLogPage() {
           <select
             value={action}
             onChange={(e) => { setAction(e.target.value); setPage(0); }}
-            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition"
+            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
             style={{
               borderColor: "var(--color-border)",
               backgroundColor: "var(--color-background)",
@@ -456,7 +456,7 @@ export default function AuditLogPage() {
           <select
             value={service}
             onChange={(e) => { setService(e.target.value); setPage(0); }}
-            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 transition"
+            className="rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
             style={{
               borderColor: "var(--color-border)",
               backgroundColor: "var(--color-background)",
@@ -475,7 +475,7 @@ export default function AuditLogPage() {
               type="date"
               value={fromDate}
               onChange={(e) => { setFromDate(e.target.value); setPage(0); }}
-              className="flex-1 rounded-lg border px-2 py-2 text-xs focus:outline-none focus:ring-2 transition"
+              className="flex-1 rounded-lg border px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
               style={{
                 borderColor: "var(--color-border)",
                 backgroundColor: "var(--color-background)",
@@ -486,7 +486,7 @@ export default function AuditLogPage() {
               type="date"
               value={toDate}
               onChange={(e) => { setToDate(e.target.value); setPage(0); }}
-              className="flex-1 rounded-lg border px-2 py-2 text-xs focus:outline-none focus:ring-2 transition"
+              className="flex-1 rounded-lg border px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
               style={{
                 borderColor: "var(--color-border)",
                 backgroundColor: "var(--color-background)",
@@ -499,7 +499,7 @@ export default function AuditLogPage() {
 
       {/* Table */}
       <div
-        className="rounded-xl border"
+        className="rounded-2xl border"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}
       >
         <div
@@ -536,7 +536,7 @@ export default function AuditLogPage() {
                     <div className="flex flex-col items-center gap-2">
                       <span
                         className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-                        style={{ borderColor: "var(--color-primary)" }}
+                        style={{ borderColor: "#5B4FE5" }}
                       />
                       <span className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                         Loading audit log…

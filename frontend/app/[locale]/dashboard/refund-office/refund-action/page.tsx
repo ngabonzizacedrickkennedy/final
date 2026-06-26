@@ -73,51 +73,40 @@ export default function RefundActionPage() {
         </button>
       </div>
 
-      {/* Summary cards */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <CheckCircle className="h-4 w-4" style={{ color: "#22c55e" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>
-              Total Processed
-            </p>
+      {/* Summary */}
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+        <div className="flex flex-wrap gap-8">
+          <div>
+            <div className="flex items-center gap-1.5 mb-1">
+              <CheckCircle className="h-4 w-4" style={{ color: "#22c55e" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total Processed</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{refunded.length}</p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>
-            {refunded.length}
-          </p>
-        </div>
 
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <DollarSign className="h-4 w-4" style={{ color: "#6366f1" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>
-              Total Returned
+          <div className="pl-8" style={{ borderLeft: "1px solid var(--color-border)" }}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <DollarSign className="h-4 w-4" style={{ color: "#5B4FE5" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total Returned</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>
+              ${totalRefunded.toLocaleString(undefined, { minimumFractionDigits: 2 })}
             </p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>
-            ${totalRefunded.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-          </p>
-        </div>
 
-        <div className="rounded-xl border p-4"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5 mb-1">
-            <Lock className="h-4 w-4" style={{ color: "#f59e0b" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>
-              Re-Locked
-            </p>
+          <div className="pl-8" style={{ borderLeft: "1px solid var(--color-border)" }}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <Lock className="h-4 w-4" style={{ color: "#f59e0b" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Re-Locked</p>
+            </div>
+            <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{reLocked}</p>
           </div>
-          <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>
-            {reLocked}
-          </p>
         </div>
       </div>
 
       {/* Claims list */}
       {refunded.length === 0 ? (
-        <div className="rounded-xl border py-16 text-center"
+        <div className="rounded-2xl border py-16 text-center"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <CheckCircle className="h-8 w-8 mx-auto mb-3" style={{ color: "#22c55e" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
@@ -142,7 +131,7 @@ export default function RefundActionPage() {
               <motion.div key={claim.id}
                 initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
                 {/* Header */}

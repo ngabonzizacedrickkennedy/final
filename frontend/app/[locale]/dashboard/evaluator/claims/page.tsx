@@ -241,7 +241,7 @@ export default function EvaluatorClaimsPage() {
             <button key={s} onClick={() => setStatusFilter(s)}
               className="px-3 py-1.5 rounded-lg text-xs font-medium transition"
               style={{
-                backgroundColor: statusFilter === s ? "var(--color-primary)" : "var(--color-neutral-100)",
+                backgroundColor: statusFilter === s ? "#5B4FE5" : "var(--color-neutral-100)",
                 color: statusFilter === s ? "#fff" : "var(--color-foreground)",
               }}>
               {s === "ALL" ? "All" : s.charAt(0) + s.slice(1).toLowerCase()}
@@ -267,7 +267,7 @@ export default function EvaluatorClaimsPage() {
 
             return (
               <motion.div key={claim.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
                 <button
@@ -435,7 +435,7 @@ export default function EvaluatorClaimsPage() {
                                       onClick={() => handleAiVerify(claim)}
                                       disabled={aiLoading[claim.id]}
                                       className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-white flex-shrink-0 transition disabled:opacity-50"
-                                      style={{ backgroundColor: "#7c3aed" }}>
+                                      style={{ backgroundColor: "#5B4FE5" }}>
                                       {aiLoading[claim.id] ? (
                                         <><span className="h-3 w-3 rounded-full border-2 border-white border-t-transparent animate-spin" /> Analysing…</>
                                       ) : aiResults[claim.id] ? "Re-analyse" : "Analyse Images"}

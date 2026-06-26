@@ -64,7 +64,7 @@ function MessagingPanel({
   return (
     <div className="flex gap-4 flex-1 min-h-0" style={{ height: "calc(100vh - 280px)" }}>
       {/* Contact list */}
-      <div className="w-72 flex-shrink-0 flex flex-col rounded-xl overflow-hidden"
+      <div className="w-72 flex-shrink-0 flex flex-col rounded-2xl overflow-hidden"
         style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}>
         <div className="p-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
           <div className="relative">
@@ -93,18 +93,18 @@ function MessagingPanel({
                 onClick={() => { setSelected(c); setSentTo(null); }}
                 className="w-full flex items-center gap-3 px-3 py-3 text-left transition-colors"
                 style={{
-                  backgroundColor: isSel ? "var(--color-accent)" : "transparent",
+                  backgroundColor: isSel ? "#EEF2FF" : "transparent",
                   borderBottom: "1px solid var(--color-border)",
                 }}>
                 <div className="h-9 w-9 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold"
-                  style={{ backgroundColor: "var(--color-muted)", color: "var(--color-foreground)" }}>
+                  style={{ backgroundColor: isSel ? "#5B4FE5" : "var(--color-muted)", color: isSel ? "#fff" : "var(--color-foreground)" }}>
                   {initials(c.name)}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>{c.name}</p>
                   <p className="text-xs truncate" style={{ color: "var(--color-muted-foreground)" }}>{c.email}</p>
                   {c.subtitle && (
-                    <p className="text-xs truncate mt-0.5" style={{ color: "var(--color-primary)" }}>{c.subtitle}</p>
+                    <p className="text-xs truncate mt-0.5" style={{ color: "#5B4FE5" }}>{c.subtitle}</p>
                   )}
                 </div>
               </button>
@@ -114,7 +114,7 @@ function MessagingPanel({
       </div>
 
       {/* Compose */}
-      <div className="flex-1 flex flex-col rounded-xl overflow-hidden"
+      <div className="flex-1 flex flex-col rounded-2xl overflow-hidden"
         style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}>
         {!selected ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-3">
@@ -151,15 +151,19 @@ function MessagingPanel({
                 <label className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Subject</label>
                 <input type="text" placeholder="Enter subject…" value={subject}
                   onChange={e => setSubject(e.target.value)}
-                  className="rounded-lg px-3 py-2.5 text-sm outline-none"
-                  style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }} />
+                  className="rounded-lg px-3 py-2.5 text-sm outline-none transition"
+                  style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
               </div>
               <div className="flex flex-col gap-1.5 flex-1">
                 <label className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Message</label>
                 <textarea placeholder={`Write your message to ${selected.name}…`}
                   value={message} onChange={e => setMessage(e.target.value)}
-                  className="flex-1 rounded-lg px-3 py-2.5 text-sm outline-none resize-none"
-                  style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)", minHeight: "160px" }} />
+                  className="flex-1 rounded-lg px-3 py-2.5 text-sm outline-none resize-none transition"
+                  style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)", minHeight: "160px" }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
               </div>
               <div className="flex items-center justify-between">
                 <p className="text-xs" style={{ color: "var(--color-muted-foreground)" }}>
@@ -169,7 +173,7 @@ function MessagingPanel({
                 <button onClick={handleSend}
                   disabled={sending || !subject.trim() || !message.trim()}
                   className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity disabled:opacity-50"
-                  style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                  style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
                   {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   {sending ? "Sending…" : "Send Message"}
                 </button>
@@ -258,7 +262,7 @@ export default function EvaluatorMessagingPage() {
           className="flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition"
           style={{
             backgroundColor: tab === "refund-office" ? "var(--color-card)" : "transparent",
-            color: tab === "refund-office" ? "var(--color-foreground)" : "var(--color-muted-foreground)",
+            color: tab === "refund-office" ? "#5B4FE5" : "var(--color-muted-foreground)",
             boxShadow: tab === "refund-office" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
           }}>
           <User className="h-4 w-4" /> Refund Office
@@ -267,7 +271,7 @@ export default function EvaluatorMessagingPage() {
           className="flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition"
           style={{
             backgroundColor: tab === "providers" ? "var(--color-card)" : "transparent",
-            color: tab === "providers" ? "var(--color-foreground)" : "var(--color-muted-foreground)",
+            color: tab === "providers" ? "#5B4FE5" : "var(--color-muted-foreground)",
             boxShadow: tab === "providers" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
           }}>
           <Users className="h-4 w-4" /> Providers with Claims

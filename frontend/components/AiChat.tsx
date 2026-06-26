@@ -20,7 +20,7 @@ function TypingIndicator() {
   return (
     <div className="flex items-end gap-2">
       <div className="h-7 w-7 rounded-full flex items-center justify-center flex-shrink-0"
-        style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}>
+        style={{ background: "linear-gradient(135deg, #4A3FD1, #5B4FE5)" }}>
         <Bot className="h-4 w-4 text-white" />
       </div>
       <div className="rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1"
@@ -28,7 +28,7 @@ function TypingIndicator() {
         {[0, 1, 2].map((i) => (
           <motion.span key={i}
             className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: "#6366f1" }}
+            style={{ backgroundColor: "#5B4FE5" }}
             animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }}
             transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
           />
@@ -50,8 +50,8 @@ function MessageBubble({ msg }: { msg: Message }) {
         className="h-7 w-7 rounded-full flex items-center justify-center flex-shrink-0"
         style={{
           background: isUser
-            ? "linear-gradient(135deg, #0ea5e9, #6366f1)"
-            : "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            ? "linear-gradient(135deg, #5B4FE5, #7B6FF0)"
+            : "linear-gradient(135deg, #4A3FD1, #5B4FE5)",
         }}>
         {isUser ? <User className="h-4 w-4 text-white" /> : <Bot className="h-4 w-4 text-white" />}
       </div>
@@ -60,7 +60,7 @@ function MessageBubble({ msg }: { msg: Message }) {
       <div
         className="max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap"
         style={{
-          backgroundColor: isUser ? "#6366f1" : "var(--color-neutral-100)",
+          backgroundColor: isUser ? "#5B4FE5" : "var(--color-neutral-100)",
           color: isUser ? "#ffffff" : "var(--color-foreground)",
           borderRadius: isUser ? "18px 18px 4px 18px" : "18px 18px 18px 4px",
         }}>
@@ -191,7 +191,7 @@ export default function AiChat({ open, onClose }: AiChatProps) {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 flex-shrink-0"
               style={{
-                background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%)",
+                background: "linear-gradient(135deg, #4A3FD1 0%, #5B4FE5 60%, #7B6FF0 100%)",
               }}>
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-full flex items-center justify-center"
@@ -231,7 +231,7 @@ export default function AiChat({ open, onClose }: AiChatProps) {
                   exit={{ opacity: 0, scale: 0.8 }}
                   onClick={scrollToBottom}
                   className="absolute bottom-20 right-4 h-8 w-8 rounded-full flex items-center justify-center shadow-lg"
-                  style={{ backgroundColor: "#6366f1" }}>
+                  style={{ backgroundColor: "#5B4FE5" }}>
                   <ChevronDown className="h-4 w-4 text-white" />
                 </motion.button>
               )}
@@ -261,7 +261,7 @@ export default function AiChat({ open, onClose }: AiChatProps) {
                   onClick={sendMessage}
                   disabled={!input.trim() || loading}
                   className="h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 transition disabled:opacity-40"
-                  style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}>
+                  style={{ background: "linear-gradient(135deg, #4A3FD1, #5B4FE5)" }}>
                   {loading
                     ? <Loader2 className="h-4 w-4 text-white animate-spin" />
                     : <Send className="h-4 w-4 text-white" />}

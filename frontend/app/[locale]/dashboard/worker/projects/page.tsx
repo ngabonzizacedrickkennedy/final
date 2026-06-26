@@ -46,10 +46,10 @@ export default function WorkerProjectsPage() {
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <span className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-            style={{ borderColor: "var(--color-primary)" }} />
+            style={{ borderColor: "#5B4FE5" }} />
         </div>
       ) : projects.length === 0 ? (
-        <div className="rounded-xl border p-12 text-center"
+        <div className="rounded-2xl border p-12 text-center"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <Briefcase className="mx-auto mb-3 h-10 w-10" style={{ color: "var(--color-neutral-300)" }} />
           <p className="text-sm font-medium" style={{ color: "var(--color-foreground)" }}>
@@ -66,7 +66,7 @@ export default function WorkerProjectsPage() {
             return (
               <motion.div key={p.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-xl border overflow-hidden"
+                className="rounded-2xl border overflow-hidden"
                 style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
 
                 {/* Banner image strip (if images exist) */}

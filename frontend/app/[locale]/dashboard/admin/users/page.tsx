@@ -151,7 +151,7 @@ export default function UsersPage() {
         <a
           href="/dashboard/admin/users/create"
           className="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition"
-          style={{ backgroundColor: "var(--color-primary)" }}
+          style={{ backgroundColor: "#5B4FE5" }}
         >
           <UserPlus className="h-4 w-4" />
           Create Account
@@ -159,7 +159,7 @@ export default function UsersPage() {
       </div>
 
       <div
-        className="rounded-xl border p-4 space-y-4"
+        className="rounded-2xl border p-4 space-y-4"
         style={{
           backgroundColor: "var(--color-card)",
           borderColor: "var(--color-border)",
@@ -176,7 +176,7 @@ export default function UsersPage() {
               placeholder="Search by name, email or phone…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 transition"
+              className="w-full rounded-lg border px-3 py-2 pl-9 text-sm focus:outline-none focus:ring-2 focus:ring-[#5B4FE5] transition"
               style={{
                 borderColor: "var(--color-border)",
                 backgroundColor: "var(--color-background)",
@@ -194,10 +194,10 @@ export default function UsersPage() {
                 className="px-3 py-1 rounded-full text-xs font-medium border transition-all"
                 style={{
                   backgroundColor:
-                    roleFilter === r ? "var(--color-primary)" : "var(--color-background)",
+                    roleFilter === r ? "#5B4FE5" : "var(--color-background)",
                   color: roleFilter === r ? "#ffffff" : "var(--color-neutral-600)",
                   borderColor:
-                    roleFilter === r ? "var(--color-primary)" : "var(--color-border)",
+                    roleFilter === r ? "#5B4FE5" : "var(--color-border)",
                 }}
               >
                 {r === "ALL" ? "All Roles" : roleLabel[r] || r}
@@ -235,7 +235,7 @@ export default function UsersPage() {
                     <div className="flex flex-col items-center gap-2">
                       <span
                         className="h-6 w-6 rounded-full border-2 border-t-transparent animate-spin"
-                        style={{ borderColor: "var(--color-primary)" }}
+                        style={{ borderColor: "#5B4FE5" }}
                       />
                       <span className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
                         Loading users…

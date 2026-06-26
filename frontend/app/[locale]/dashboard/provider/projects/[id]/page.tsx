@@ -95,7 +95,7 @@ export default function ProjectDetailPage() {
     name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
 
   const avatarColor = (id: string) => {
-    const colors = ["#7c3aed", "#0ea5e9", "#22c55e", "#f59e0b", "#ef4444", "#ec4899"];
+    const colors = ["#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA"];
     let h = 0;
     for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % colors.length;
     return colors[h];
@@ -142,7 +142,7 @@ export default function ProjectDetailPage() {
 
       {/* Project details card */}
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border p-6 space-y-4"
+        className="rounded-2xl border p-6 space-y-4"
         style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
         <div>
           <p className="text-xs font-medium mb-1" style={{ color: "var(--color-muted-foreground)" }}>SCOPE OF WORK</p>
@@ -187,11 +187,11 @@ export default function ProjectDetailPage() {
       {project.assignedWorkerId && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.04 }}
-          className="rounded-xl border overflow-hidden"
+          className="rounded-2xl border overflow-hidden"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           {/* Card header */}
           <div className="px-6 pt-4 pb-3 border-b"
-            style={{ borderColor: "var(--color-border)", background: "linear-gradient(135deg, #7c3aed08 0%, #0ea5e908 100%)" }}>
+            style={{ borderColor: "var(--color-border)", background: "linear-gradient(135deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.01) 100%)" }}>
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--color-muted-foreground)" }}>
               Assigned Worker
             </p>
@@ -249,7 +249,7 @@ export default function ProjectDetailPage() {
                 <div className={`grid gap-3 ${displayWorker.matchScore !== null ? "grid-cols-3" : "grid-cols-2"}`}>
                   <div className="rounded-xl p-3 text-center space-y-1"
                     style={{ backgroundColor: "var(--color-neutral-50)", border: "1px solid var(--color-border)" }}>
-                    <Briefcase className="h-5 w-5 mx-auto" style={{ color: "var(--color-primary)" }} />
+                    <Briefcase className="h-5 w-5 mx-auto" style={{ color: "#5B4FE5" }} />
                     <p className="font-bold text-lg" style={{ color: "var(--color-foreground)" }}>
                       {displayWorker.years}
                     </p>
@@ -309,7 +309,7 @@ export default function ProjectDetailPage() {
       {images.length > 0 && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08 }}
-          className="rounded-xl border p-5"
+          className="rounded-2xl border p-5"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <p className="text-xs font-medium mb-4" style={{ color: "var(--color-muted-foreground)" }}>
             SUPPORTING IMAGES ({images.length})
@@ -320,7 +320,7 @@ export default function ProjectDetailPage() {
 
       {/* Status info */}
       {project.status === "OPEN" && (
-        <div className="rounded-xl border p-4"
+        <div className="rounded-2xl border p-4"
           style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
           <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>
             This project is open. The system administrator will review AI-ranked candidates and assign the best-matched worker.

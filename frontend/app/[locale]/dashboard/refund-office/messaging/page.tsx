@@ -74,7 +74,7 @@ export default function RefundOfficeMessagingPage() {
 
       <div className="flex gap-4 flex-1 min-h-0" style={{ height: "calc(100vh - 240px)" }}>
         {/* Evaluator list */}
-        <div className="w-72 flex-shrink-0 flex flex-col rounded-xl overflow-hidden"
+        <div className="w-72 flex-shrink-0 flex flex-col rounded-2xl overflow-hidden"
           style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <div className="p-3" style={{ borderBottom: "1px solid var(--color-border)" }}>
             <div className="relative">
@@ -82,8 +82,10 @@ export default function RefundOfficeMessagingPage() {
                 style={{ color: "var(--color-muted-foreground)" }} />
               <input type="text" placeholder="Search evaluators…" value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="w-full rounded-lg pl-8 pr-3 py-2 text-sm outline-none"
-                style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }} />
+                className="w-full rounded-lg pl-8 pr-3 py-2 text-sm outline-none transition"
+                style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
             </div>
           </div>
           <div className="flex-1 overflow-y-auto">
@@ -103,17 +105,17 @@ export default function RefundOfficeMessagingPage() {
                   onClick={() => { setSelected(e); setSentTo(null); }}
                   className="w-full flex items-center gap-3 px-3 py-3 text-left transition-colors"
                   style={{
-                    backgroundColor: isSel ? "var(--color-accent)" : "transparent",
+                    backgroundColor: isSel ? "#EEF2FF" : "transparent",
                     borderBottom: "1px solid var(--color-border)",
                   }}>
                   <div className="h-9 w-9 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold"
-                    style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                    style={{ backgroundColor: isSel ? "#5B4FE5" : "var(--color-primary)", color: "#fff" }}>
                     {initials(e.name)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate" style={{ color: "var(--color-foreground)" }}>{e.name}</p>
                     <p className="text-xs truncate" style={{ color: "var(--color-muted-foreground)" }}>{e.email}</p>
-                    <p className="text-xs mt-0.5" style={{ color: "var(--color-primary)" }}>Evaluator</p>
+                    <p className="text-xs mt-0.5" style={{ color: isSel ? "#5B4FE5" : "var(--color-primary)" }}>Evaluator</p>
                   </div>
                 </button>
               );
@@ -122,7 +124,7 @@ export default function RefundOfficeMessagingPage() {
         </div>
 
         {/* Compose panel */}
-        <div className="flex-1 flex flex-col rounded-xl overflow-hidden"
+        <div className="flex-1 flex flex-col rounded-2xl overflow-hidden"
           style={{ border: "1px solid var(--color-border)", backgroundColor: "var(--color-card)" }}>
           {!selected ? (
             <div className="flex-1 flex flex-col items-center justify-center gap-3">
@@ -141,7 +143,7 @@ export default function RefundOfficeMessagingPage() {
             <div className="flex flex-col h-full">
               <div className="flex items-center gap-3 p-4" style={{ borderBottom: "1px solid var(--color-border)" }}>
                 <div className="h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold"
-                  style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                  style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
                   {initials(selected.name)}
                 </div>
                 <div>
@@ -161,15 +163,19 @@ export default function RefundOfficeMessagingPage() {
                   <label className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Subject</label>
                   <input type="text" placeholder="e.g. Follow-up on Claim #XYZ…" value={subject}
                     onChange={e => setSubject(e.target.value)}
-                    className="rounded-lg px-3 py-2.5 text-sm outline-none"
-                    style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }} />
+                    className="rounded-lg px-3 py-2.5 text-sm outline-none transition"
+                    style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)" }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
                 </div>
                 <div className="flex flex-col gap-1.5 flex-1">
                   <label className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Message</label>
                   <textarea placeholder={`Write your message to ${selected.name}…`}
                     value={message} onChange={e => setMessage(e.target.value)}
-                    className="flex-1 rounded-lg px-3 py-2.5 text-sm outline-none resize-none"
-                    style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)", minHeight: "160px" }} />
+                    className="flex-1 rounded-lg px-3 py-2.5 text-sm outline-none resize-none transition"
+                    style={{ backgroundColor: "var(--color-input)", border: "1px solid var(--color-border)", color: "var(--color-foreground)", minHeight: "160px" }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = "#5B4FE5"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(91,79,229,0.12)"; }}
+                    onBlur={(e) => { e.currentTarget.style.borderColor = "var(--color-border)"; e.currentTarget.style.boxShadow = "none"; }} />
                 </div>
                 <div className="flex items-center justify-between">
                   <p className="text-xs" style={{ color: "var(--color-muted-foreground)" }}>
@@ -179,7 +185,7 @@ export default function RefundOfficeMessagingPage() {
                   <button onClick={handleSend}
                     disabled={sending || !subject.trim() || !message.trim()}
                     className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-opacity disabled:opacity-50"
-                    style={{ backgroundColor: "var(--color-primary)", color: "#fff" }}>
+                    style={{ backgroundColor: "#5B4FE5", color: "#fff" }}>
                     {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     {sending ? "Sending…" : "Send Message"}
                   </button>

@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import { authService } from "@/lib/authService";
 
-const ACCENT = "#0D9488";
-const ACCENT_LIGHT = "#F0FDFA";
-const CARD_STYLE: React.CSSProperties = { backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 14, boxShadow: "var(--shadow-card)" };
+const ACCENT = "#5B4FE5";
+const ACCENT_LIGHT = "#EEF2FF";
+const CARD_STYLE: React.CSSProperties = { backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 20, boxShadow: "var(--shadow-card)" };
 
 export default function EvaluatorDashboard() {
   const t = useTranslations("EvaluatorDashboard");
@@ -45,20 +45,17 @@ export default function EvaluatorDashboard() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", maxWidth: 1100 }}>
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
-        style={{ borderRadius: 18, padding: "2rem 2.5rem", minHeight: 168, position: "relative", overflow: "hidden", background: "linear-gradient(135deg, #042f2e 0%, #0f766e 55%, #0d9488 100%)" }}>
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, borderRadius: 999, padding: "0.25rem 0.75rem", marginBottom: "1rem", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", backgroundColor: "rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.9)", border: "1px solid rgba(255,255,255,0.2)" }}>
-            <Scale style={{ width: 11, height: 11 }} />{t("roleBadge")}
-          </div>
-          <h2 style={{ color: "#fff", fontSize: "1.65rem", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.2, marginBottom: "0.375rem" }}>
-            {t("welcomeBack", { name: session?.fullName || t("defaultName") })}
-          </h2>
-          <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.875rem" }}>{t("subtitle")}</p>
-          <div style={{ marginTop: "1.25rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Calendar style={{ width: 13, height: 13, color: "rgba(255,255,255,0.4)" }} />
-            <span style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.4)" }}>{today}</span>
-          </div>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} style={{ ...CARD_STYLE, padding: "1.5rem" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: "0.625rem", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: ACCENT }}>
+          <Scale style={{ width: 12, height: 12 }} />{t("roleBadge")}
+        </div>
+        <h2 style={{ color: "var(--color-foreground)", fontSize: "1.85rem", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1.2, marginBottom: "0.375rem" }}>
+          {t("welcomeBack", { name: session?.fullName || t("defaultName") })}
+        </h2>
+        <p style={{ color: "var(--color-muted-foreground)", fontSize: "0.875rem" }}>{t("subtitle")}</p>
+        <div style={{ marginTop: "0.875rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <Calendar style={{ width: 13, height: 13, color: "var(--color-muted-foreground)" }} />
+          <span style={{ fontSize: "0.75rem", color: "var(--color-muted-foreground)" }}>{today}</span>
         </div>
       </motion.div>
 

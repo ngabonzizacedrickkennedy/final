@@ -77,27 +77,27 @@ export default function EvaluatorClaimMonitorPage() {
       </div>
 
       {/* Stats row */}
-      <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
-        {(["PENDING", "APPROVED", "REJECTED", "REFUND_INITIATED", "REFUNDED"] as Status[]).map(s => {
-          const meta = STATUS_META[s];
-          return (
-            <div key={s} className="rounded-xl border p-3 space-y-1"
-              style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-              <div className="flex items-center gap-1.5">
-                <span style={{ color: meta.color }}>{meta.icon}</span>
-                <p className="text-xs font-medium truncate" style={{ color: "var(--color-muted-foreground)" }}>{meta.label}</p>
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+        <div className="flex flex-wrap gap-6">
+          {(["PENDING", "APPROVED", "REJECTED", "REFUND_INITIATED", "REFUNDED"] as Status[]).map(s => {
+            const meta = STATUS_META[s];
+            return (
+              <div key={s}>
+                <div className="flex items-center gap-1.5 mb-1">
+                  <span style={{ color: meta.color }}>{meta.icon}</span>
+                  <p className="text-xs font-medium truncate" style={{ color: "var(--color-muted-foreground)" }}>{meta.label}</p>
+                </div>
+                <p className="text-xl font-bold" style={{ color: meta.color }}>{counts[s]}</p>
               </div>
-              <p className="text-xl font-bold" style={{ color: meta.color }}>{counts[s]}</p>
+            );
+          })}
+          <div className="pl-6" style={{ borderLeft: "1px solid var(--color-border)" }}>
+            <div className="flex items-center gap-1.5 mb-1">
+              <Activity className="h-3.5 w-3.5" style={{ color: "var(--color-primary)" }} />
+              <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total</p>
             </div>
-          );
-        })}
-        <div className="rounded-xl border p-3 space-y-1"
-          style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-          <div className="flex items-center gap-1.5">
-            <Activity className="h-3.5 w-3.5" style={{ color: "var(--color-primary)" }} />
-            <p className="text-xs font-medium" style={{ color: "var(--color-muted-foreground)" }}>Total</p>
+            <p className="text-xl font-bold" style={{ color: "var(--color-foreground)" }}>{counts.ALL}</p>
           </div>
-          <p className="text-xl font-bold" style={{ color: "var(--color-foreground)" }}>{counts.ALL}</p>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export default function EvaluatorClaimMonitorPage() {
           <button key={f} onClick={() => setFilter(f)}
             className="px-3 py-1.5 rounded-lg text-xs font-medium transition"
             style={{
-              backgroundColor: filter === f ? "var(--color-primary)" : "var(--color-neutral-100)",
+              backgroundColor: filter === f ? "#5B4FE5" : "var(--color-neutral-100)",
               color: filter === f ? "#fff" : "var(--color-foreground)",
             }}>
             {f === "ALL" ? `All (${counts.ALL})` : `${STATUS_META[f].label} (${counts[f]})`}
@@ -124,7 +124,7 @@ export default function EvaluatorClaimMonitorPage() {
           <p className="text-sm" style={{ color: "var(--color-muted-foreground)" }}>No claims match this filter.</p>
         </div>
       ) : (
-        <div className="rounded-xl border overflow-hidden"
+        <div className="rounded-2xl border overflow-hidden"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

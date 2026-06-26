@@ -61,23 +61,24 @@ export default function AdminContractValidationPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        {[
-          { label: "Pending Validation", count: pending.length, color: "#f59e0b" },
-          { label: "Validated", count: validated.length, color: "#22c55e" },
-          { label: "Incomplete", count: incomplete.length, color: "var(--color-muted-foreground)" },
-        ].map((s) => (
-          <div key={s.label} className="rounded-xl border p-4 text-center"
-            style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
-            <p className="text-2xl font-bold" style={{ color: s.color }}>{s.count}</p>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-muted-foreground)" }}>{s.label}</p>
-          </div>
-        ))}
+      <div className="rounded-2xl p-4" style={{ backgroundColor: "var(--color-card)", border: "1px solid var(--color-border)" }}>
+        <div className="flex flex-wrap gap-8">
+          {[
+            { label: "Pending Validation", count: pending.length, color: "#f59e0b" },
+            { label: "Validated", count: validated.length, color: "#22c55e" },
+            { label: "Incomplete", count: incomplete.length, color: "#64748b" },
+          ].map((s, i, arr) => (
+            <div key={s.label} style={{ paddingRight: i < arr.length - 1 ? "2rem" : 0, borderRight: i < arr.length - 1 ? "1px solid var(--color-border)" : "none" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--color-foreground)" }}>{s.count}</p>
+              <p className="text-xs mt-0.5 font-medium" style={{ color: s.color }}>{s.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--color-primary)" }} />
+          <Loader2 className="h-6 w-6 animate-spin" style={{ color: "#5B4FE5" }} />
         </div>
       ) : (
         <>
@@ -91,7 +92,7 @@ export default function AdminContractValidationPage() {
               {pending.map((c, i) => (
                 <motion.div key={c.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="rounded-xl border p-5 space-y-4"
+                  className="rounded-2xl border p-5 space-y-4"
                   style={{ backgroundColor: "var(--color-card)", borderColor: "var(--color-border)" }}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
